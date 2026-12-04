@@ -1,0 +1,8 @@
+# model weights (see models/README.md)
+models/*/
+# local archives / editor settings
+*.zip
+.vscode/
+# python
+__pycache__/
+*.pyc

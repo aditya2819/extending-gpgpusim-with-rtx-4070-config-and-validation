@@ -1,0 +1,77 @@
+﻿wsl : [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+At line:1 char:302
++ ... tch {} } }; wsl -d Ubuntu -- bash "/mnt/d/Aditya/Northeastern Univers ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([transformers] ...dtype` instead!:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+episodes: [3, 6, 12, 16, 21, 24, 35, 39, 42, 49]
+Loading  HuggingFaceTB/SmolVLM2-500M-Video-Instruct weights ...
+
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]
+Loading weights:  30%|███       | 147/489 [00:00<00:00, 1460.48it/s]
+Loading weights:  61%|██████▏   | 300/489 [00:00<00:00, 1500.41it/s]
+Loading weights: 100%|██████████| 489/489 [00:00<00:00, 1789.87it/s]
+
+Reducing the number of VLM layers to 16 ...
+Loading weights from local directory
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1389.53it/s]
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1752.01it/s]
+batch 1/144
+batch 21/144
+batch 41/144
+batch 61/144
+batch 81/144
+batch 101/144
+batch 121/144
+batch 141/144
+{
+  "policy": "/mnt/d/Aditya/Northeastern University/Simulation and Performance Evaluation/Final Project/experiments/../models/smolvla_so101_pickandplace",
+  "dataset": "lerobot/svla_so101_pickplace",
+  "episodes": [
+    3,
+    6,
+    12,
+    16,
+    21,
+    24,
+    35,
+    39,
+    42,
+    49
+  ],
+  "frames": 2299,
+  "within5pct_per_joint": {
+    "shoulder_pan": 96.04175567626953,
+    "shoulder_lift": 81.73118591308594,
+    "elbow_flex": 83.03610229492188,
+    "wrist_flex": 78.55589294433594,
+    "wrist_roll": 94.04088592529297,
+    "gripper": 80.64375305175781
+  },
+  "within5pct_mean": 85.6749267578125,
+  "step0_mae_per_joint": {
+    "shoulder_pan": 3.2959811687469482,
+    "shoulder_lift": 3.8578293323516846,
+    "elbow_flex": 2.527277946472168,
+    "wrist_flex": 2.302279472351074,
+    "wrist_roll": 1.4099122285842896,
+    "gripper": 1.5025025606155396
+  },
+  "chunk_mae_per_joint": {
+    "shoulder_pan": 7.547154426574707,
+    "shoulder_lift": 8.955864906311035,
+    "elbow_flex": 6.405415058135986,
+    "wrist_flex": 5.053955554962158,
+    "wrist_roll": 3.707465648651123,
+    "gripper": 2.5487911701202393
+  },
+  "latency_ms_per_batch": 657.0266164615385,
+  "latency_ms_per_sample": 41.154098183968465,
+  "batch_size": 16,
+  "peak_vram_gb": 1.474146816,
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU"
+}

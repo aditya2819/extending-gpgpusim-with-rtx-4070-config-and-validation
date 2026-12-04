@@ -1,0 +1,28 @@
+{
+  "model": "tdmpc",
+  "mark": "model._Qs.0:model._Qs.4:7:7",
+  "kernels_per_window": 35,
+  "window_time_us": 284.479736328125,
+  "replays": 52400,
+  "seconds": 15.0,
+  "idle": {
+    "samples": 134,
+    "power_W": 9.0605223880597,
+    "sm_clock_MHz": 370.63432835820896,
+    "mem_clock_MHz": 6099.507462686567,
+    "util_pct": 18.14179104477612,
+    "temp_C": 53.18507462686567
+  },
+  "active": {
+    "samples": 123,
+    "power_W": 116.99089430894308,
+    "sm_clock_MHz": 2541.7073170731705,
+    "mem_clock_MHz": 8201.0,
+    "util_pct": 99.52845528455285,
+    "temp_C": 85.40162601626015
+  },
+  "dynamic_power_W": 107.93037192088339,
+  "energy_per_window_uJ": 33281.538765799676,
+  "dynamic_energy_per_window_uJ": 30704.003745849375,
+  "note": "board power (nvidia-smi power.draw); clocks unlocked (boost); includes softmax kernel"
+}

@@ -1,0 +1,796 @@
+﻿=== resuming from /home/strix28/lerobot-outputs/tdmpc_pusht_keypoints/checkpoints/020000
+removed env from /home/strix28/lerobot-outputs/tdmpc_pusht_keypoints/checkpoints/last/pretrained_model/train_config.json
+wsl : INFO 2026-11-30 21:36:00 ot_train.py:565 {'accelerator': {'activation_checkpointing': {'mode': 
+<ActivationCheckpointingMode.NONE: 'none'>},
+At line:1 char:302
++ ... tch {} } }; wsl -d Ubuntu -- bash "/mnt/d/Aditya/Northeastern Univers ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO 2026-11-30...NONE: 'none'>},:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+                 'compile': {'backend': 'inductor',
+                             'enabled': False,
+                             'mode': None,
+                             'regional': True},
+                 'ddp': {'find_unused_parameters': True,
+                         'gradient_as_bucket_view': False,
+                         'static_graph': False},
+                 'fsdp': {'cpu_offload': False,
+                          'ignored_modules': None,
+                          'min_num_params': None,
+                          'mixed_precision_policy': {'cast_forward_inputs': True,
+                                                     'output_dtype': None,
+                                                     'param_dtype': None,
+                                                     'reduce_dtype': None},
+                          'reshard_after_forward': True,
+                          'wrap_modules': None},
+                 'grad_scaler': {'backoff_factor': 0.5,
+                                 'growth_factor': 2.0,
+                                 'growth_interval': 2000,
+                                 'init_scale': 65536.0},
+                 'gradient_accumulation': {'steps': 1,
+                                           'sync_each_batch': False},
+                 'init_process_group': {'backend': 'nccl',
+                                        'init_method': None,
+                                        'timeout': None},
+                 'mixed_precision': 'no'},
+ 'batch_size': 256,
+ 'checkpoint_format': <CheckpointFormat.SAFETENSORS: 'safetensors'>,
+ 'checkpoint_path': '/home/strix28/lerobot-outputs/tdmpc_pusht_keypoints/checkpoints/last',
+ 'cudnn_deterministic': False,
+ 'dataloader_multiprocessing_context': 'spawn',
+ 'dataset': {'depth_output_unit': 'mm',
+             'episodes': None,
+             'eval_split': 0.0,
+             'exclude_episodes': None,
+             'image_transforms': {'backend': 'dataloader',
+                                  'enable': False,
+                                  'gpu_chunk_size': 32,
+                                  'gpu_compile': True,
+                                  'max_num_transforms': 3,
+                                  'random_order': False,
+                                  'tfs': {'affine': {'kwargs': {'degrees': [-5.0,
+                                                                            5.0],
+                                                                'translate': [0.05,
+                                                                              0.05]},
+                                                     'type': 'RandomAffine',
+                                                     'weight': 1.0},
+                                          'brightness': {'kwargs': {'brightness': [0.8,
+                                                                                   1.2]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'contrast': {'kwargs': {'contrast': [0.8,
+                                                                               1.2]},
+                                                       'type': 'ColorJitter',
+                                                       'weight': 1.0},
+                                          'hue': {'kwargs': {'hue': [-0.05,
+                                                                     0.05]},
+                                                  'type': 'ColorJitter',
+                                                  'weight': 1.0},
+                                          'saturation': {'kwargs': {'saturation': [0.5,
+                                                                                   1.5]},
+                                                         'type': 'ColorJitter',
+                                                         'weight': 1.0},
+                                          'sharpness': {'kwargs': {'sharpness': [0.5,
+                                                                                 1.5]},
+                                                        'type': 'SharpnessJitter',
+                                                        'weight': 1.0}}},
+             'repo_id': 'lerobot/pusht_keypoints',
+             'repo_type': 'dataset',
+             'return_uint8': False,
+             'revision': None,
+             'root': None,
+             'streaming': False,
+             'streaming_byte_budget_gb': 8.0,
+             'streaming_decode_threads': 2,
+             'streaming_decoded_queue_size': 8,
+             'streaming_episode_pool_size': None,
+             'streaming_native_http_connections': None,
+             'streaming_native_http_subranges': 1,
+             'streaming_prefetch_episodes': 8,
+             'streaming_sampling_strategy': <StreamingSamplingStrategy.REMAINING: 'remaining'>,
+             'streaming_sidecar_lock_timeout_s': 1800.0,
+             'use_imagenet_stats': True,
+             'video_backend': 'torchcodec',
+             'video_decoder_cache_size': None},
+ 'ema': None,
+ 'env': None,
+ 'env_eval_freq': 20000,
+ 'eval': {'batch_size': 22,
+          'max_episode_steps': None,
+          'n_episodes': 50,
+          'recording': False,
+          'recording_private': False,
+          'recording_repo_id': None,
+          'use_async_envs': True},
+ 'eval_steps': 0,
+ 'job': {'detach': False,
+         'image': 'huggingface/lerobot-gpu:latest',
+         'tags': [],
+         'target': None,
+         'timeout': '2d'},
+ 'job_name': 'tdmpc_pusht_keypoints',
+ 'log_freq': 500,
+ 'max_eval_samples': 0,
+ 'num_workers': 4,
+ 'optimizer': {'betas': [0.9, 0.999],
+               'eps': 1e-08,
+               'fused': None,
+               'grad_clip_norm': 10.0,
+               'lr': 0.0003,
+               'type': 'adam',
+               'weight_decay': 0.0},
+ 'output_dir': '/home/strix28/lerobot-outputs/tdmpc_pusht_keypoints',
+ 'parallelism': {'cfg_parallel': 1,
+                 'context_parallel': {'ring_degree': 1, 'ulysses_degree': 1},
+                 'dp_replicate': 1,
+                 'dp_shard': 1},
+ 'peft': None,
+ 'persistent_workers': True,
+ 'policy': {'advantage_scaling': 3.0,
+            'cem_iterations': 6,
+            'consistency_coeff': 20.0,
+            'device': 'cuda',
+            'discount': 0.9,
+            'dtype': None,
+            'elite_weighting_temperature': 0.5,
+            'expectile_weight': 0.9,
+            'gaussian_mean_momentum': 0.1,
+            'horizon': 5,
+            'image_encoder_hidden_dim': 32,
+            'input_features': {'observation.environment_state': {'shape': [16],
+                                                                 'type': <FeatureType.ENV: 'ENV'>},
+                               'observation.state': {'shape': [2],
+                                                     'type': <FeatureType.STATE: 'STATE'>}},
+            'latent_dim': 50,
+            'license': None,
+            'max_random_shift_ratio': 0.0476,
+            'max_std': 2.0,
+            'min_std': 0.05,
+            'mlp_dim': 512,
+            'n_action_repeats': 2,
+            'n_action_steps': 1,
+            'n_elites': 50,
+            'n_gaussian_samples': 512,
+            'n_obs_steps': 1,
+            'n_pi_samples': 51,
+            'normalization_mapping': {'ACTION': <NormalizationMode.MIN_MAX: 'MIN_MAX'>,
+                                      'ENV': <NormalizationMode.IDENTITY: 'IDENTITY'>,
+                                      'STATE': <NormalizationMode.IDENTITY: 'IDENTITY'>,
+                                      'VISUAL': <NormalizationMode.IDENTITY: 'IDENTITY'>},
+            'optimizer_lr': 0.0003,
+            'output_features': {'action': {'shape': [2],
+                                           'type': <FeatureType.ACTION: 'ACTION'>}},
+            'pi_coeff': 0.5,
+            'pretrained_path': None,
+            'pretrained_revision': None,
+            'private': None,
+            'push_to_hub': False,
+            'q_ensemble_size': 5,
+            'repo_id': None,
+            'reward_coeff': 0.5,
+            'state_encoder_hidden_dim': 256,
+            'tags': None,
+            'target_model_momentum': 0.995,
+            'temporal_decay_coeff': 0.5,
+            'type': 'tdmpc',
+            'uncertainty_regularizer_coeff': 1.0,
+            'use_amp': False,
+            'use_mpc': True,
+            'use_peft': False,
+            'value_coeff': 0.1},
+ 'prefetch_factor': 4,
+ 'rename_map': {},
+ 'resume': True,
+ 'reward_model': None,
+ 'sample_weighting': None,
+ 'save_checkpoint': True,
+ 'save_checkpoint_to_hub': False,
+ 'save_freq': 20000,
+ 'scheduler': None,
+ 'seed': 1000,
+ 'steps': 100000,
+ 'tf32': True,
+ 'tolerance_s': 0.0001,
+ 'trackio': {'capture_console': True,
+             'disable_artifact': True,
+             'enable': False,
+             'private': None,
+             'project': 'lerobot',
+             'resume': None,
+             'run_name': None,
+             'space_id': None},
+ 'use_policy_training_preset': True}
+INFO 2026-11-30 21:36:00 ot_train.py:572 Logs will be saved locally.
+INFO 2026-11-30 21:36:00 ot_train.py:589 Creating dataset
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 1543.44it/s]
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files: 100%|██████████| 4/4 [00:00<00:00, 2006.12it/s]
+INFO 2026-11-30 21:36:00 ot_train.py:628 Creating policy
+INFO 2026-11-30 21:36:01 ot_train.py:723 Creating optimizer and scheduler
+INFO 2026-11-30 21:36:01 ot_train.py:402 Resuming data order at epoch 198, sample 512
+INFO 2026-11-30 21:36:01 ot_train.py:784 Output dir: /home/strix28/lerobot-outputs/tdmpc_pusht_keypoints
+INFO 2026-11-30 21:36:01 ot_train.py:791 cfg.steps=100000 (100K)
+INFO 2026-11-30 21:36:01 ot_train.py:792 dataset.num_frames=25650 (26K)
+INFO 2026-11-30 21:36:01 ot_train.py:793 dataset.num_episodes=206
+INFO 2026-11-30 21:36:01 ot_train.py:794 Effective batch size: 256 x 1 dp workers x 1 grad accum = 256 (topology: 
+dp_replicate=1, dp_shard=1)
+INFO 2026-11-30 21:36:01 ot_train.py:799 num_learnable_params=2679755 (3M)
+INFO 2026-11-30 21:36:01 ot_train.py:800 num_total_params=5359510 (5M)
+Loading weights from local directory
+
+Training:   0%|          | 0/80000 [00:00<?, ?step/s]INFO 2026-11-30 21:36:01 ot_train.py:848 Start offline training 
+on a fixed dataset, with effective batch size: 256
+
+Training:   0%|          | 1/80000 [00:06<143:40:02,  6.47s/step]
+Training:   0%|          | 4/80000 [00:06<27:50:59,  1.25s/step] 
+Training:   0%|          | 7/80000 [00:06<13:22:54,  1.66step/s]
+Training:   0%|          | 10/80000 [00:06<7:57:20,  2.79step/s]
+Training:   0%|          | 13/80000 [00:06<5:12:26,  4.27step/s]
+Training:   0%|          | 16/80000 [00:07<3:40:02,  6.06step/s]
+Training:   0%|          | 19/80000 [00:07<2:43:00,  8.18step/s]
+Training:   0%|          | 23/80000 [00:07<1:57:44, 11.32step/s]
+Training:   0%|          | 26/80000 [00:07<1:36:30, 13.81step/s]
+Training:   0%|          | 29/80000 [00:07<1:23:23, 15.98step/s]
+Training:   0%|          | 33/80000 [00:07<1:09:17, 19.24step/s]
+Training:   0%|          | 36/80000 [00:07<1:03:32, 20.98step/s]
+Training:   0%|          | 39/80000 [00:07<1:01:10, 21.79step/s]
+Training:   0%|          | 42/80000 [00:07<58:21, 22.84step/s]  
+Training:   0%|          | 45/80000 [00:08<54:55, 24.26step/s]
+Training:   0%|          | 49/80000 [00:08<49:16, 27.04step/s]
+Training:   0%|          | 52/80000 [00:08<48:15, 27.61step/s]
+Training:   0%|          | 55/80000 [00:08<48:41, 27.37step/s]
+Training:   0%|          | 58/80000 [00:08<50:29, 26.38step/s]
+Training:   0%|          | 61/80000 [00:08<49:34, 26.87step/s]
+Training:   0%|          | 64/80000 [00:08<51:15, 25.99step/s]
+Training:   0%|          | 67/80000 [00:08<50:19, 26.47step/s]
+Training:   0%|          | 70/80000 [00:09<50:38, 26.30step/s]
+Training:   0%|          | 73/80000 [00:09<48:49, 27.28step/s]
+Training:   0%|          | 76/80000 [00:09<49:28, 26.92step/s]
+Training:   0%|          | 79/80000 [00:09<49:08, 27.10step/s]
+Training:   0%|          | 82/80000 [00:09<50:23, 26.43step/s]
+Training:   0%|          | 85/80000 [00:09<48:50, 27.27step/s]
+Training:   0%|          | 90/80000 [00:09<40:06, 33.21step/s]
+Training:   0%|          | 95/80000 [00:09<35:50, 37.16step/s]
+Training:   0%|          | 100/80000 [00:10<52:55, 25.16step/s]
+Training:   0%|          | 104/80000 [00:10<1:10:42, 18.83step/s]
+Training:   0%|          | 108/80000 [00:10<1:04:33, 20.63step/s]
+Training:   0%|          | 111/80000 [00:10<59:48, 22.26step/s]  
+Training:   0%|          | 114/80000 [00:10<58:05, 22.92step/s]
+Training:   0%|          | 117/80000 [00:10<1:00:34, 21.98step/s]
+Training:   0%|          | 120/80000 [00:11<59:22, 22.42step/s]  
+Training:   0%|          | 123/80000 [00:11<57:28, 23.16step/s]
+Training:   0%|          | 126/80000 [00:11<58:07, 22.90step/s]
+Training:   0%|          | 129/80000 [00:11<55:34, 23.95step/s]
+Training:   0%|          | 132/80000 [00:11<52:18, 25.44step/s]
+Training:   0%|          | 135/80000 [00:11<50:44, 26.23step/s]
+Training:   0%|          | 138/80000 [00:11<49:35, 26.84step/s]
+Training:   0%|          | 141/80000 [00:11<49:25, 26.93step/s]
+Training:   0%|          | 144/80000 [00:11<49:12, 27.05step/s]
+Training:   0%|          | 147/80000 [00:12<49:34, 26.84step/s]
+Training:   0%|          | 150/80000 [00:12<48:18, 27.54step/s]
+Training:   0%|          | 153/80000 [00:12<48:11, 27.61step/s]
+Training:   0%|          | 157/80000 [00:12<44:50, 29.68step/s]
+Training:   0%|          | 160/80000 [00:12<46:00, 28.92step/s]
+Training:   0%|          | 163/80000 [00:12<52:27, 25.36step/s]
+Training:   0%|          | 166/80000 [00:12<51:55, 25.63step/s]
+Training:   0%|          | 169/80000 [00:12<52:23, 25.40step/s]
+Training:   0%|          | 172/80000 [00:13<50:53, 26.14step/s]
+Training:   0%|          | 175/80000 [00:13<55:41, 23.89step/s]
+Training:   0%|          | 178/80000 [00:13<53:39, 24.79step/s]
+Training:   0%|          | 181/80000 [00:13<51:46, 25.70step/s]
+Training:   0%|          | 184/80000 [00:13<50:45, 26.20step/s]
+Training:   0%|          | 187/80000 [00:13<49:04, 27.10step/s]
+Training:   0%|          | 192/80000 [00:13<40:11, 33.10step/s]
+Training:   0%|          | 197/80000 [00:13<35:11, 37.79step/s]
+Training:   0%|          | 201/80000 [00:14<54:49, 24.26step/s]
+Training:   0%|          | 205/80000 [00:14<58:12, 22.85step/s]
+Training:   0%|          | 208/80000 [00:14<56:48, 23.41step/s]
+Training:   0%|          | 212/80000 [00:14<56:49, 23.40step/s]
+Training:   0%|          | 216/80000 [00:14<55:23, 24.01step/s]
+Training:   0%|          | 219/80000 [00:14<54:08, 24.56step/s]
+Training:   0%|          | 222/80000 [00:15<55:05, 24.13step/s]
+Training:   0%|          | 225/80000 [00:15<56:27, 23.55step/s]
+Training:   0%|          | 228/80000 [00:15<56:10, 23.67step/s]
+Training:   0%|          | 231/80000 [00:15<54:16, 24.49step/s]
+Training:   0%|          | 234/80000 [00:15<53:00, 25.08step/s]
+Training:   0%|          | 237/80000 [00:15<52:20, 25.40step/s]
+Training:   0%|          | 240/80000 [00:15<51:01, 26.05step/s]
+Training:   0%|          | 244/80000 [00:15<49:48, 26.68step/s]
+Training:   0%|          | 247/80000 [00:15<49:50, 26.67step/s]
+Training:   0%|          | 250/80000 [00:16<48:59, 27.13step/s]
+Training:   0%|          | 253/80000 [00:16<49:35, 26.80step/s]
+Training:   0%|          | 256/80000 [00:16<51:13, 25.94step/s]
+Training:   0%|          | 259/80000 [00:16<51:57, 25.58step/s]
+Training:   0%|          | 262/80000 [00:16<51:28, 25.82step/s]
+Training:   0%|          | 266/80000 [00:16<48:31, 27.39step/s]
+Training:   0%|          | 269/80000 [00:16<48:21, 27.48step/s]
+Training:   0%|          | 272/80000 [00:16<47:42, 27.85step/s]
+Training:   0%|          | 276/80000 [00:17<51:09, 25.97step/s]
+Training:   0%|          | 279/80000 [00:17<52:21, 25.37step/s]
+Training:   0%|          | 282/80000 [00:17<50:58, 26.06step/s]
+Training:   0%|          | 285/80000 [00:17<50:38, 26.24step/s]
+Training:   0%|          | 288/80000 [00:17<49:06, 27.05step/s]
+Training:   0%|          | 293/80000 [00:17<40:38, 32.69step/s]
+Training:   0%|          | 298/80000 [00:17<36:03, 36.84step/s]
+Training:   0%|          | 302/80000 [00:17<51:23, 25.85step/s]
+Training:   0%|          | 306/80000 [00:18<1:02:25, 21.28step/s]
+Training:   0%|          | 309/80000 [00:18<59:42, 22.25step/s]  
+Training:   0%|          | 313/80000 [00:18<54:42, 24.28step/s]
+Training:   0%|          | 317/80000 [00:18<50:49, 26.13step/s]
+Training:   0%|          | 321/80000 [00:18<48:02, 27.64step/s]
+Training:   0%|          | 324/80000 [00:18<58:20, 22.76step/s]
+Training:   0%|          | 327/80000 [00:19<57:41, 23.02step/s]
+Training:   0%|          | 330/80000 [00:19<57:02, 23.28step/s]
+Training:   0%|          | 333/80000 [00:19<54:45, 24.25step/s]
+Training:   0%|          | 336/80000 [00:19<53:25, 24.85step/s]
+Training:   0%|          | 339/80000 [00:19<52:14, 25.41step/s]
+Training:   0%|          | 342/80000 [00:19<51:34, 25.75step/s]
+Training:   0%|          | 345/80000 [00:19<50:53, 26.09step/s]
+Training:   0%|          | 348/80000 [00:19<49:57, 26.57step/s]
+Training:   0%|          | 351/80000 [00:19<49:41, 26.71step/s]
+Training:   0%|          | 354/80000 [00:20<49:24, 26.87step/s]
+Training:   0%|          | 357/80000 [00:20<49:49, 26.64step/s]
+Training:   0%|          | 360/80000 [00:20<50:34, 26.24step/s]
+Training:   0%|          | 363/80000 [00:20<48:56, 27.12step/s]
+Training:   0%|          | 366/80000 [00:20<49:38, 26.73step/s]
+Training:   0%|          | 369/80000 [00:20<51:15, 25.89step/s]
+Training:   0%|          | 373/80000 [00:20<48:47, 27.20step/s]
+Training:   0%|          | 376/80000 [00:20<48:32, 27.34step/s]
+Training:   0%|          | 379/80000 [00:21<49:45, 26.67step/s]
+Training:   0%|          | 382/80000 [00:21<49:42, 26.69step/s]
+Training:   0%|          | 385/80000 [00:21<49:18, 26.91step/s]
+Training:   0%|          | 389/80000 [00:21<46:06, 28.78step/s]
+Training:   0%|          | 394/80000 [00:21<39:27, 33.63step/s]
+Training:   0%|          | 399/80000 [00:21<36:32, 36.30step/s]
+Training:   1%|          | 403/80000 [00:21<1:00:37, 21.88step/s]
+Training:   1%|          | 406/80000 [00:22<58:41, 22.60step/s]  
+Training:   1%|          | 409/80000 [00:24<4:34:07,  4.84step/s]
+Training:   1%|          | 411/80000 [00:24<3:55:11,  5.64step/s]
+Training:   1%|          | 414/80000 [00:24<2:59:42,  7.38step/s]
+Training:   1%|          | 417/80000 [00:24<2:21:19,  9.39step/s]
+Training:   1%|          | 420/80000 [00:24<1:54:24, 11.59step/s]
+Training:   1%|          | 424/80000 [00:24<1:28:04, 15.06step/s]
+Training:   1%|          | 428/80000 [00:24<1:12:01, 18.41step/s]
+Training:   1%|          | 431/80000 [00:24<1:06:17, 20.00step/s]
+Training:   1%|          | 434/80000 [00:25<1:02:24, 21.25step/s]
+Training:   1%|          | 437/80000 [00:25<1:05:07, 20.36step/s]
+Training:   1%|          | 440/80000 [00:25<1:03:16, 20.96step/s]
+Training:   1%|          | 443/80000 [00:25<1:00:36, 21.88step/s]
+Training:   1%|          | 446/80000 [00:25<57:20, 23.12step/s]  
+Training:   1%|          | 449/80000 [00:25<54:43, 24.23step/s]
+Training:   1%|          | 452/80000 [00:25<52:34, 25.21step/s]
+Training:   1%|          | 455/80000 [00:25<51:34, 25.71step/s]
+Training:   1%|          | 458/80000 [00:26<50:45, 26.12step/s]
+Training:   1%|          | 461/80000 [00:26<49:53, 26.57step/s]
+Training:   1%|          | 464/80000 [00:26<50:26, 26.28step/s]
+Training:   1%|          | 467/80000 [00:26<48:57, 27.08step/s]
+Training:   1%|          | 470/80000 [00:26<49:04, 27.01step/s]
+Training:   1%|          | 473/80000 [00:26<48:53, 27.11step/s]
+Training:   1%|          | 476/80000 [00:26<47:42, 27.78step/s]
+Training:   1%|          | 480/80000 [00:26<46:20, 28.60step/s]
+Training:   1%|          | 484/80000 [00:27<51:45, 25.60step/s]
+Training:   1%|          | 488/80000 [00:27<48:00, 27.60step/s]
+Training:   1%|          | 491/80000 [00:27<59:22, 22.32step/s]
+Training:   1%|          | 496/80000 [00:27<48:49, 27.14step/s]INFO 2026-11-30 21:36:28 ot_train.py:894 step:20K 
+smpl:5M ep:42K epch:204.60 loss:0.042 grdn:6.457 lr:3.0e-04 data_s:0.018 prep_s:0.001 updt_s:0.032 step_s:0.051 
+smp/s:5005 mem_gb:0.16 Q:4.359 V:4.445 consistency_loss:0.001 reward_loss:0.003 Q_value_loss:0.235 V_value_loss:0.002 
+pi_loss:0.007 sum_loss:0.209
+
+Training:   1%|          | 501/80000 [00:27<42:13, 31.37step/s]
+Training:   1%|          | 505/80000 [00:27<1:01:00, 21.72step/s]
+Training:   1%|          | 508/80000 [00:28<1:02:00, 21.37step/s]
+Training:   1%|          | 511/80000 [00:28<58:35, 22.61step/s]  
+Training:   1%|          | 514/80000 [00:28<54:57, 24.10step/s]
+Training:   1%|          | 517/80000 [00:28<57:47, 22.92step/s]
+Training:   1%|          | 520/80000 [00:28<55:15, 23.97step/s]
+Training:   1%|          | 523/80000 [00:28<52:16, 25.34step/s]
+Training:   1%|          | 526/80000 [00:28<53:18, 24.85step/s]
+Training:   1%|          | 529/80000 [00:28<52:19, 25.31step/s]
+Training:   1%|          | 532/80000 [00:29<1:03:44, 20.78step/s]
+Training:   1%|          | 535/80000 [00:29<1:00:13, 21.99step/s]
+Training:   1%|          | 538/80000 [00:29<1:06:16, 19.98step/s]
+Training:   1%|          | 541/80000 [00:29<1:01:38, 21.48step/s]
+Training:   1%|          | 544/80000 [00:29<1:08:30, 19.33step/s]
+Training:   1%|          | 548/80000 [00:29<1:00:11, 22.00step/s]
+Training:   1%|          | 551/80000 [00:29<1:05:35, 20.19step/s]
+Training:   1%|          | 554/80000 [00:30<1:03:27, 20.87step/s]
+Training:   1%|          | 557/80000 [00:30<1:00:41, 21.82step/s]
+Training:   1%|          | 560/80000 [00:30<57:50, 22.89step/s]  
+Training:   1%|          | 563/80000 [00:30<55:45, 23.74step/s]
+Training:   1%|          | 566/80000 [00:30<54:32, 24.27step/s]
+Training:   1%|          | 569/80000 [00:30<53:04, 24.94step/s]
+Training:   1%|          | 572/80000 [00:30<52:11, 25.36step/s]
+Training:   1%|          | 575/80000 [00:30<51:01, 25.94step/s]
+Training:   1%|          | 578/80000 [00:31<50:37, 26.15step/s]
+Training:   1%|          | 581/80000 [00:31<48:47, 27.13step/s]
+Training:   1%|          | 585/80000 [00:31<46:20, 28.56step/s]
+Training:   1%|          | 588/80000 [00:31<48:06, 27.51step/s]
+Training:   1%|          | 591/80000 [00:31<47:47, 27.70step/s]
+Training:   1%|          | 596/80000 [00:31<40:29, 32.68step/s]
+Training:   1%|          | 601/80000 [00:31<35:43, 37.05step/s]
+Training:   1%|          | 605/80000 [00:32<1:03:25, 20.86step/s]
+Training:   1%|          | 608/80000 [00:32<1:08:46, 19.24step/s]
+Training:   1%|          | 611/80000 [00:32<1:03:04, 20.98step/s]
+Training:   1%|          | 614/80000 [00:32<58:35, 22.58step/s]  
+Training:   1%|          | 617/80000 [00:32<57:08, 23.15step/s]
+Training:   1%|          | 620/80000 [00:32<55:09, 23.98step/s]
+Training:   1%|          | 623/80000 [00:32<52:40, 25.12step/s]
+Training:   1%|          | 626/80000 [00:32<52:06, 25.39step/s]
+Training:   1%|          | 629/80000 [00:33<51:08, 25.87step/s]
+Training:   1%|          | 632/80000 [00:33<50:06, 26.40step/s]
+Training:   1%|          | 635/80000 [00:33<48:23, 27.33step/s]
+Training:   1%|          | 639/80000 [00:33<46:08, 28.66step/s]
+Training:   1%|          | 642/80000 [00:33<48:45, 27.12step/s]
+Training:   1%|          | 646/80000 [00:33<54:17, 24.36step/s]
+Training:   1%|          | 649/80000 [00:33<1:06:53, 19.77step/s]
+Training:   1%|          | 652/80000 [00:34<1:07:58, 19.46step/s]
+Training:   1%|          | 655/80000 [00:34<1:06:13, 19.97step/s]
+Training:   1%|          | 658/80000 [00:34<1:05:05, 20.32step/s]
+Training:   1%|          | 661/80000 [00:34<1:02:30, 21.15step/s]
+Training:   1%|          | 664/80000 [00:34<59:46, 22.12step/s]  
+Training:   1%|          | 667/80000 [00:34<58:33, 22.58step/s]
+Training:   1%|          | 670/80000 [00:34<56:51, 23.25step/s]
+Training:   1%|          | 673/80000 [00:35<54:53, 24.09step/s]
+Training:   1%|          | 676/80000 [00:35<53:59, 24.49step/s]
+Training:   1%|          | 679/80000 [00:35<52:15, 25.30step/s]
+Training:   1%|          | 682/80000 [00:35<50:40, 26.09step/s]
+Training:   1%|          | 685/80000 [00:35<50:08, 26.37step/s]
+Training:   1%|          | 688/80000 [00:35<49:13, 26.85step/s]
+Training:   1%|          | 692/80000 [00:35<45:22, 29.13step/s]
+Training:   1%|          | 697/80000 [00:35<39:04, 33.83step/s]
+Training:   1%|          | 702/80000 [00:35<34:54, 37.85step/s]
+Training:   1%|          | 706/80000 [00:36<1:15:25, 17.52step/s]
+Training:   1%|          | 709/80000 [00:36<1:10:03, 18.86step/s]
+Training:   1%|          | 713/80000 [00:36<1:01:42, 21.41step/s]
+Training:   1%|          | 716/80000 [00:36<59:14, 22.30step/s]  
+Training:   1%|          | 719/80000 [00:36<56:04, 23.56step/s]
+Training:   1%|          | 722/80000 [00:36<53:53, 24.51step/s]
+Training:   1%|          | 725/80000 [00:37<51:36, 25.60step/s]
+Training:   1%|          | 728/80000 [00:37<50:33, 26.14step/s]
+Training:   1%|          | 731/80000 [00:37<49:30, 26.69step/s]
+Training:   1%|          | 734/80000 [00:37<48:37, 27.17step/s]
+Training:   1%|          | 737/80000 [00:37<49:44, 26.56step/s]
+Training:   1%|          | 740/80000 [00:37<48:47, 27.07step/s]
+Training:   1%|          | 743/80000 [00:37<49:12, 26.85step/s]
+Training:   1%|          | 746/80000 [00:37<49:56, 26.45step/s]
+Training:   1%|          | 750/80000 [00:38<47:19, 27.91step/s]
+Training:   1%|          | 754/80000 [00:38<45:03, 29.32step/s]
+Training:   1%|          | 757/80000 [00:38<56:09, 23.52step/s]
+Training:   1%|          | 760/80000 [00:38<55:20, 23.86step/s]
+Training:   1%|          | 763/80000 [00:38<57:02, 23.15step/s]
+Training:   1%|          | 766/80000 [00:38<56:36, 23.33step/s]
+Training:   1%|          | 769/80000 [00:38<54:20, 24.30step/s]
+Training:   1%|          | 772/80000 [00:38<53:03, 24.89step/s]
+Training:   1%|          | 775/80000 [00:39<54:41, 24.14step/s]
+Training:   1%|          | 778/80000 [00:39<52:16, 25.26step/s]
+Training:   1%|          | 781/80000 [00:39<51:40, 25.55step/s]
+Training:   1%|          | 784/80000 [00:39<53:04, 24.88step/s]
+Training:   1%|          | 787/80000 [00:39<52:39, 25.07step/s]
+Training:   1%|          | 790/80000 [00:39<51:05, 25.84step/s]
+Training:   1%|          | 795/80000 [00:39<43:12, 30.55step/s]
+Training:   1%|          | 800/80000 [00:39<39:01, 33.82step/s]
+Training:   1%|          | 805/80000 [00:39<35:07, 37.57step/s]
+Training:   1%|          | 809/80000 [00:40<58:31, 22.55step/s]
+Training:   1%|          | 812/80000 [00:40<1:13:51, 17.87step/s]
+Training:   1%|          | 816/80000 [00:40<1:04:22, 20.50step/s]
+Training:   1%|          | 819/80000 [00:40<59:30, 22.17step/s]  
+Training:   1%|          | 822/80000 [00:40<55:52, 23.62step/s]
+Training:   1%|          | 825/80000 [00:41<53:39, 24.59step/s]
+Training:   1%|          | 828/80000 [00:41<52:29, 25.14step/s]
+Training:   1%|          | 831/80000 [00:41<50:58, 25.89step/s]
+Training:   1%|          | 835/80000 [00:41<49:49, 26.48step/s]
+Training:   1%|          | 838/80000 [00:41<49:27, 26.68step/s]
+Training:   1%|          | 841/80000 [00:41<49:29, 26.66step/s]
+Training:   1%|          | 844/80000 [00:41<48:40, 27.11step/s]
+Training:   1%|          | 847/80000 [00:41<50:06, 26.33step/s]
+Training:   1%|          | 850/80000 [00:42<50:04, 26.35step/s]
+Training:   1%|          | 854/80000 [00:42<46:50, 28.16step/s]
+Training:   1%|          | 857/80000 [00:42<58:16, 22.64step/s]
+Training:   1%|          | 860/80000 [00:42<55:46, 23.65step/s]
+Training:   1%|          | 864/80000 [00:42<58:18, 22.62step/s]
+Training:   1%|          | 867/80000 [00:42<1:00:05, 21.95step/s]
+Training:   1%|          | 870/80000 [00:42<1:01:36, 21.40step/s]
+Training:   1%|          | 873/80000 [00:43<58:15, 22.64step/s]  
+Training:   1%|          | 876/80000 [00:43<56:45, 23.23step/s]
+Training:   1%|          | 879/80000 [00:43<53:57, 24.44step/s]
+Training:   1%|          | 882/80000 [00:43<51:50, 25.44step/s]
+Training:   1%|          | 885/80000 [00:43<52:00, 25.35step/s]
+Training:   1%|          | 888/80000 [00:43<49:52, 26.44step/s]
+Training:   1%|          | 891/80000 [00:43<49:52, 26.44step/s]
+Training:   1%|          | 896/80000 [00:43<42:04, 31.33step/s]
+Training:   1%|          | 901/80000 [00:43<37:11, 35.45step/s]
+Training:   1%|          | 906/80000 [00:44<33:51, 38.93step/s]
+Training:   1%|          | 910/80000 [00:44<1:01:20, 21.49step/s]
+Training:   1%|          | 914/80000 [00:44<1:11:31, 18.43step/s]
+Training:   1%|          | 918/80000 [00:44<1:02:39, 21.03step/s]
+Training:   1%|          | 921/80000 [00:45<1:09:58, 18.83step/s]
+Training:   1%|          | 924/80000 [00:45<1:05:56, 19.98step/s]
+Training:   1%|          | 927/80000 [00:45<1:00:48, 21.67step/s]
+Training:   1%|          | 930/80000 [00:45<57:13, 23.03step/s]  
+Training:   1%|          | 933/80000 [00:45<55:32, 23.72step/s]
+Training:   1%|          | 936/80000 [00:45<52:51, 24.93step/s]
+Training:   1%|          | 939/80000 [00:45<51:30, 25.58step/s]
+Training:   1%|          | 942/80000 [00:45<49:43, 26.50step/s]
+Training:   1%|          | 945/80000 [00:45<49:23, 26.68step/s]
+Training:   1%|          | 948/80000 [00:46<49:41, 26.52step/s]
+Training:   1%|          | 951/80000 [00:46<50:22, 26.15step/s]
+Training:   1%|          | 954/80000 [00:46<49:42, 26.51step/s]
+Training:   1%|          | 957/80000 [00:46<48:51, 26.96step/s]
+Training:   1%|          | 960/80000 [00:46<49:03, 26.85step/s]
+Training:   1%|          | 964/80000 [00:46<46:14, 28.49step/s]
+Training:   1%|          | 967/80000 [00:46<48:24, 27.21step/s]
+Training:   1%|          | 970/80000 [00:46<54:42, 24.08step/s]
+Training:   1%|          | 973/80000 [00:47<54:16, 24.27step/s]
+Training:   1%|          | 976/80000 [00:47<51:36, 25.52step/s]
+Training:   1%|          | 979/80000 [00:47<51:02, 25.80step/s]
+Training:   1%|          | 982/80000 [00:47<51:33, 25.55step/s]
+Training:   1%|          | 985/80000 [00:47<50:10, 26.25step/s]
+Training:   1%|          | 988/80000 [00:47<48:48, 26.98step/s]
+Training:   1%|          | 991/80000 [00:47<48:21, 27.23step/s]
+Training:   1%|          | 994/80000 [00:47<48:22, 27.22step/s]
+Training:   1%|          | 999/80000 [00:47<39:25, 33.40step/s]INFO 2026-11-30 21:36:49 ot_train.py:894 step:21K 
+smpl:5M ep:43K epch:209.59 loss:0.137 grdn:23.939 lr:3.0e-04 data_s:0.009 prep_s:0.001 updt_s:0.031 step_s:0.041 
+smp/s:6287 mem_gb:0.16 Q:4.205 V:4.312 consistency_loss:0.002 reward_loss:0.010 Q_value_loss:0.932 V_value_loss:0.005 
+pi_loss:0.014 sum_loss:0.684
+
+Training:   1%|▏         | 1004/80000 [00:48<35:27, 37.13step/s]
+Training:   1%|▏         | 1009/80000 [00:48<48:14, 27.29step/s]
+Training:   1%|▏         | 1013/80000 [00:48<1:10:54, 18.57step/s]
+Training:   1%|▏         | 1016/80000 [00:48<1:11:13, 18.48step/s]
+Training:   1%|▏         | 1019/80000 [00:48<1:04:55, 20.28step/s]
+Training:   1%|▏         | 1022/80000 [00:49<1:10:43, 18.61step/s]
+Training:   1%|▏         | 1025/80000 [00:49<1:16:44, 17.15step/s]
+Training:   1%|▏         | 1028/80000 [00:49<1:12:06, 18.25step/s]
+Training:   1%|▏         | 1031/80000 [00:49<1:05:08, 20.21step/s]
+Training:   1%|▏         | 1034/80000 [00:49<1:00:02, 21.92step/s]
+Training:   1%|▏         | 1037/80000 [00:49<57:25, 22.92step/s]  
+Training:   1%|▏         | 1040/80000 [00:49<53:51, 24.44step/s]
+Training:   1%|▏         | 1043/80000 [00:50<53:15, 24.71step/s]
+Training:   1%|▏         | 1046/80000 [00:50<54:43, 24.05step/s]
+Training:   1%|▏         | 1049/80000 [00:50<55:19, 23.79step/s]
+Training:   1%|▏         | 1052/80000 [00:50<54:46, 24.02step/s]
+Training:   1%|▏         | 1055/80000 [00:50<52:19, 25.15step/s]
+Training:   1%|▏         | 1058/80000 [00:50<55:23, 23.75step/s]
+Training:   1%|▏         | 1062/80000 [00:50<50:28, 26.07step/s]
+Training:   1%|▏         | 1065/80000 [00:50<50:11, 26.21step/s]
+Training:   1%|▏         | 1069/80000 [00:51<46:28, 28.30step/s]
+Training:   1%|▏         | 1072/80000 [00:51<46:34, 28.24step/s]
+Training:   1%|▏         | 1076/80000 [00:51<44:52, 29.31step/s]
+Training:   1%|▏         | 1080/80000 [00:51<44:49, 29.34step/s]
+Training:   1%|▏         | 1083/80000 [00:51<52:41, 24.96step/s]
+Training:   1%|▏         | 1086/80000 [00:51<50:26, 26.07step/s]
+Training:   1%|▏         | 1089/80000 [00:51<48:56, 26.87step/s]
+Training:   1%|▏         | 1092/80000 [00:51<51:22, 25.60step/s]
+Training:   1%|▏         | 1095/80000 [00:52<50:43, 25.92step/s]
+Training:   1%|▏         | 1100/80000 [00:52<41:35, 31.62step/s]
+Training:   1%|▏         | 1105/80000 [00:52<36:36, 35.92step/s]
+Training:   1%|▏         | 1110/80000 [00:52<49:30, 26.56step/s]
+Training:   1%|▏         | 1114/80000 [00:52<1:02:26, 21.06step/s]
+Training:   1%|▏         | 1117/80000 [00:52<58:48, 22.36step/s]  
+Training:   1%|▏         | 1121/80000 [00:53<53:55, 24.38step/s]
+Training:   1%|▏         | 1124/80000 [00:53<53:00, 24.80step/s]
+Training:   1%|▏         | 1127/80000 [00:53<53:15, 24.68step/s]
+Training:   1%|▏         | 1130/80000 [00:53<50:48, 25.87step/s]
+Training:   1%|▏         | 1133/80000 [00:53<1:03:24, 20.73step/s]
+Training:   1%|▏         | 1137/80000 [00:53<56:18, 23.34step/s]  
+Training:   1%|▏         | 1140/80000 [00:53<54:14, 24.23step/s]
+Training:   1%|▏         | 1144/80000 [00:54<53:14, 24.69step/s]
+Training:   1%|▏         | 1147/80000 [00:54<53:09, 24.73step/s]
+Training:   1%|▏         | 1150/80000 [00:54<54:36, 24.06step/s]
+Training:   1%|▏         | 1153/80000 [00:54<53:27, 24.58step/s]
+Training:   1%|▏         | 1156/80000 [00:54<51:49, 25.36step/s]
+Training:   1%|▏         | 1159/80000 [00:54<51:28, 25.52step/s]
+Training:   1%|▏         | 1162/80000 [00:54<50:51, 25.83step/s]
+Training:   1%|▏         | 1165/80000 [00:54<49:09, 26.72step/s]
+Training:   1%|▏         | 1168/80000 [00:54<49:00, 26.81step/s]
+Training:   1%|▏         | 1172/80000 [00:55<47:04, 27.91step/s]
+Training:   1%|▏         | 1176/80000 [00:55<46:21, 28.34step/s]
+Training:   1%|▏         | 1179/80000 [00:55<48:17, 27.20step/s]
+Training:   1%|▏         | 1182/80000 [00:55<48:05, 27.31step/s]
+Training:   1%|▏         | 1185/80000 [00:55<1:02:03, 21.17step/s]
+Training:   1%|▏         | 1189/80000 [00:55<56:24, 23.28step/s]  
+Training:   1%|▏         | 1192/80000 [00:55<53:44, 24.44step/s]
+Training:   1%|▏         | 1195/80000 [00:56<57:34, 22.81step/s]
+Training:   1%|▏         | 1199/80000 [00:56<49:18, 26.64step/s]
+Training:   2%|▏         | 1204/80000 [00:56<41:28, 31.66step/s]
+Training:   2%|▏         | 1208/80000 [00:58<3:55:40,  5.57step/s]
+Training:   2%|▏         | 1211/80000 [00:58<3:30:07,  6.25step/s]
+Training:   2%|▏         | 1214/80000 [00:58<2:53:09,  7.58step/s]
+Training:   2%|▏         | 1218/80000 [00:58<2:09:54, 10.11step/s]
+Training:   2%|▏         | 1221/80000 [00:59<1:50:44, 11.86step/s]
+Training:   2%|▏         | 1224/80000 [00:59<1:32:39, 14.17step/s]
+Training:   2%|▏         | 1227/80000 [00:59<1:21:06, 16.19step/s]
+Training:   2%|▏         | 1231/80000 [00:59<1:05:57, 19.90step/s]
+Training:   2%|▏         | 1234/80000 [00:59<1:00:21, 21.75step/s]
+Training:   2%|▏         | 1237/80000 [00:59<1:04:16, 20.42step/s]
+Training:   2%|▏         | 1240/80000 [00:59<1:03:28, 20.68step/s]
+Training:   2%|▏         | 1243/80000 [00:59<58:00, 22.62step/s]  
+Training:   2%|▏         | 1247/80000 [01:00<53:57, 24.32step/s]
+Training:   2%|▏         | 1251/80000 [01:00<50:34, 25.96step/s]
+Training:   2%|▏         | 1254/80000 [01:00<49:27, 26.53step/s]
+Training:   2%|▏         | 1257/80000 [01:00<49:53, 26.30step/s]
+Training:   2%|▏         | 1260/80000 [01:00<48:55, 26.82step/s]
+Training:   2%|▏         | 1263/80000 [01:00<47:38, 27.55step/s]
+Training:   2%|▏         | 1266/80000 [01:00<47:38, 27.55step/s]
+Training:   2%|▏         | 1270/80000 [01:00<46:19, 28.33step/s]
+Training:   2%|▏         | 1273/80000 [01:00<47:23, 27.69step/s]
+Training:   2%|▏         | 1276/80000 [01:01<47:17, 27.74step/s]
+Training:   2%|▏         | 1279/80000 [01:01<47:26, 27.66step/s]
+Training:   2%|▏         | 1283/80000 [01:01<43:48, 29.95step/s]
+Training:   2%|▏         | 1286/80000 [01:01<44:32, 29.45step/s]
+Training:   2%|▏         | 1289/80000 [01:01<52:28, 25.00step/s]
+Training:   2%|▏         | 1292/80000 [01:01<51:21, 25.54step/s]
+Training:   2%|▏         | 1295/80000 [01:01<53:20, 24.59step/s]
+Training:   2%|▏         | 1298/80000 [01:01<51:11, 25.62step/s]
+Training:   2%|▏         | 1303/80000 [01:02<41:19, 31.74step/s]
+Training:   2%|▏         | 1308/80000 [01:02<35:56, 36.49step/s]
+Training:   2%|▏         | 1312/80000 [01:02<54:58, 23.85step/s]
+Training:   2%|▏         | 1316/80000 [01:02<1:00:10, 21.79step/s]
+Training:   2%|▏         | 1320/80000 [01:02<55:02, 23.83step/s]  
+Training:   2%|▏         | 1323/80000 [01:02<54:20, 24.13step/s]
+Training:   2%|▏         | 1326/80000 [01:03<52:04, 25.18step/s]
+Training:   2%|▏         | 1329/80000 [01:03<53:08, 24.67step/s]
+Training:   2%|▏         | 1332/80000 [01:03<50:51, 25.78step/s]
+Training:   2%|▏         | 1336/80000 [01:03<46:56, 27.93step/s]
+Training:   2%|▏         | 1339/80000 [01:03<48:29, 27.04step/s]
+Training:   2%|▏         | 1342/80000 [01:03<49:35, 26.44step/s]
+Training:   2%|▏         | 1346/80000 [01:03<49:30, 26.48step/s]
+Training:   2%|▏         | 1349/80000 [01:03<58:24, 22.44step/s]
+Training:   2%|▏         | 1353/80000 [01:04<53:52, 24.33step/s]
+Training:   2%|▏         | 1357/80000 [01:04<51:41, 25.35step/s]
+Training:   2%|▏         | 1360/80000 [01:04<52:32, 24.95step/s]
+Training:   2%|▏         | 1363/80000 [01:04<51:07, 25.63step/s]
+Training:   2%|▏         | 1366/80000 [01:04<50:40, 25.86step/s]
+Training:   2%|▏         | 1369/80000 [01:04<48:57, 26.77step/s]
+Training:   2%|▏         | 1372/80000 [01:04<48:00, 27.30step/s]
+Training:   2%|▏         | 1375/80000 [01:04<48:28, 27.03step/s]
+Training:   2%|▏         | 1378/80000 [01:05<48:24, 27.06step/s]
+Training:   2%|▏         | 1381/80000 [01:05<47:16, 27.72step/s]
+Training:   2%|▏         | 1384/80000 [01:05<47:43, 27.46step/s]
+Training:   2%|▏         | 1387/80000 [01:05<47:29, 27.59step/s]
+Training:   2%|▏         | 1391/80000 [01:05<44:59, 29.12step/s]
+Training:   2%|▏         | 1394/80000 [01:05<44:51, 29.21step/s]
+Training:   2%|▏         | 1397/80000 [01:05<1:06:27, 19.71step/s]
+Training:   2%|▏         | 1402/80000 [01:05<51:42, 25.33step/s]  
+Training:   2%|▏         | 1407/80000 [01:06<42:36, 30.74step/s]
+Training:   2%|▏         | 1413/80000 [01:06<49:26, 26.49step/s]
+Training:   2%|▏         | 1417/80000 [01:06<1:02:30, 20.95step/s]
+Training:   2%|▏         | 1420/80000 [01:06<1:02:35, 20.92step/s]
+Training:   2%|▏         | 1423/80000 [01:06<58:53, 22.24step/s]  
+Training:   2%|▏         | 1426/80000 [01:07<1:00:16, 21.73step/s]
+Training:   2%|▏         | 1430/80000 [01:07<53:28, 24.49step/s]  
+Training:   2%|▏         | 1433/80000 [01:07<52:19, 25.03step/s]
+Training:   2%|▏         | 1437/80000 [01:07<49:00, 26.71step/s]
+Training:   2%|▏         | 1441/80000 [01:07<46:35, 28.10step/s]
+Training:   2%|▏         | 1444/80000 [01:07<47:21, 27.64step/s]
+Training:   2%|▏         | 1447/80000 [01:07<47:47, 27.39step/s]
+Training:   2%|▏         | 1450/80000 [01:07<47:54, 27.32step/s]
+Training:   2%|▏         | 1453/80000 [01:07<48:09, 27.19step/s]
+Training:   2%|▏         | 1456/80000 [01:08<47:26, 27.59step/s]
+Training:   2%|▏         | 1459/80000 [01:08<49:50, 26.26step/s]
+Training:   2%|▏         | 1462/80000 [01:08<50:23, 25.97step/s]
+Training:   2%|▏         | 1465/80000 [01:08<48:55, 26.75step/s]
+Training:   2%|▏         | 1468/80000 [01:08<47:48, 27.38step/s]
+Training:   2%|▏         | 1471/80000 [01:08<47:44, 27.42step/s]
+Training:   2%|▏         | 1475/80000 [01:08<48:02, 27.24step/s]
+Training:   2%|▏         | 1479/80000 [01:08<45:49, 28.56step/s]
+Training:   2%|▏         | 1483/80000 [01:09<45:52, 28.53step/s]
+Training:   2%|▏         | 1486/80000 [01:09<46:33, 28.10step/s]
+Training:   2%|▏         | 1490/80000 [01:09<45:27, 28.79step/s]
+Training:   2%|▏         | 1494/80000 [01:09<43:59, 29.74step/s]
+Training:   2%|▏         | 1497/80000 [01:09<45:36, 28.69step/s]INFO 2026-11-30 21:37:10 ot_train.py:894 step:22K 
+smpl:6M ep:44K epch:214.58 loss:0.078 grdn:17.291 lr:3.0e-04 data_s:0.008 prep_s:0.001 updt_s:0.030 step_s:0.039 
+smp/s:6512 mem_gb:0.16 Q:4.252 V:4.341 consistency_loss:0.001 reward_loss:0.006 Q_value_loss:0.493 V_value_loss:0.004 
+pi_loss:0.010 sum_loss:0.389
+
+Training:   2%|▏         | 1502/80000 [01:09<39:30, 33.11step/s]
+Training:   2%|▏         | 1507/80000 [01:09<35:11, 37.17step/s]
+Training:   2%|▏         | 1512/80000 [01:09<32:27, 40.30step/s]
+Training:   2%|▏         | 1517/80000 [01:10<54:03, 24.20step/s]
+Training:   2%|▏         | 1521/80000 [01:10<57:37, 22.70step/s]
+Training:   2%|▏         | 1524/80000 [01:10<56:23, 23.19step/s]
+Training:   2%|▏         | 1527/80000 [01:10<58:52, 22.21step/s]
+Training:   2%|▏         | 1530/80000 [01:10<55:49, 23.43step/s]
+Training:   2%|▏         | 1533/80000 [01:10<53:18, 24.54step/s]
+Training:   2%|▏         | 1536/80000 [01:11<52:34, 24.87step/s]
+Training:   2%|▏         | 1539/80000 [01:11<50:55, 25.68step/s]
+Training:   2%|▏         | 1542/80000 [01:11<50:03, 26.13step/s]
+Training:   2%|▏         | 1545/80000 [01:11<49:50, 26.23step/s]
+Training:   2%|▏         | 1549/80000 [01:11<46:06, 28.35step/s]
+Training:   2%|▏         | 1553/80000 [01:11<45:06, 28.98step/s]
+Training:   2%|▏         | 1556/80000 [01:11<45:24, 28.79step/s]
+Training:   2%|▏         | 1560/80000 [01:11<42:36, 30.69step/s]
+Training:   2%|▏         | 1564/80000 [01:12<48:42, 26.84step/s]
+Training:   2%|▏         | 1567/80000 [01:12<48:17, 27.07step/s]
+Training:   2%|▏         | 1570/80000 [01:12<51:44, 25.26step/s]
+Training:   2%|▏         | 1573/80000 [01:12<50:31, 25.87step/s]
+Training:   2%|▏         | 1576/80000 [01:12<48:44, 26.82step/s]
+Training:   2%|▏         | 1579/80000 [01:12<48:37, 26.88step/s]
+Training:   2%|▏         | 1582/80000 [01:12<47:57, 27.25step/s]
+Training:   2%|▏         | 1585/80000 [01:12<47:32, 27.49step/s]
+Training:   2%|▏         | 1588/80000 [01:12<48:12, 27.11step/s]
+Training:   2%|▏         | 1591/80000 [01:13<49:18, 26.50step/s]
+Training:   2%|▏         | 1594/80000 [01:13<51:12, 25.52step/s]
+Training:   2%|▏         | 1598/80000 [01:13<49:47, 26.24step/s]
+Training:   2%|▏         | 1603/80000 [01:13<41:18, 31.63step/s]
+Training:   2%|▏         | 1608/80000 [01:13<36:14, 36.04step/s]
+Training:   2%|▏         | 1614/80000 [01:13<32:29, 40.20step/s]
+Training:   2%|▏         | 1619/80000 [01:14<1:08:22, 19.11step/s]
+Training:   2%|▏         | 1623/80000 [01:14<1:02:21, 20.95step/s]
+Training:   2%|▏         | 1627/80000 [01:14<57:04, 22.88step/s]  
+Training:   2%|▏         | 1631/80000 [01:14<58:33, 22.31step/s]
+Training:   2%|▏         | 1634/80000 [01:14<57:18, 22.79step/s]
+Training:   2%|▏         | 1638/80000 [01:14<53:00, 24.64step/s]
+Training:   2%|▏         | 1641/80000 [01:15<52:00, 25.11step/s]
+Training:   2%|▏         | 1644/80000 [01:15<51:21, 25.42step/s]
+Training:   2%|▏         | 1647/80000 [01:15<49:31, 26.37step/s]
+Training:   2%|▏         | 1650/80000 [01:15<48:21, 27.00step/s]
+Training:   2%|▏         | 1654/80000 [01:15<45:27, 28.73step/s]
+Training:   2%|▏         | 1658/80000 [01:15<45:44, 28.54step/s]
+Training:   2%|▏         | 1661/80000 [01:15<45:36, 28.63step/s]
+Training:   2%|▏         | 1664/80000 [01:15<50:38, 25.78step/s]
+Training:   2%|▏         | 1667/80000 [01:16<55:38, 23.47step/s]
+Training:   2%|▏         | 1671/80000 [01:16<50:49, 25.69step/s]
+Training:   2%|▏         | 1675/80000 [01:16<48:30, 26.91step/s]
+Training:   2%|▏         | 1678/80000 [01:16<52:34, 24.83step/s]
+Training:   2%|▏         | 1681/80000 [01:16<50:45, 25.72step/s]
+Training:   2%|▏         | 1684/80000 [01:16<49:43, 26.25step/s]
+Training:   2%|▏         | 1687/80000 [01:16<48:42, 26.79step/s]
+Training:   2%|▏         | 1690/80000 [01:16<48:45, 26.77step/s]
+Training:   2%|▏         | 1693/80000 [01:16<47:54, 27.24step/s]
+Training:   2%|▏         | 1696/80000 [01:17<47:47, 27.30step/s]
+Training:   2%|▏         | 1699/80000 [01:17<47:58, 27.20step/s]
+Training:   2%|▏         | 1703/80000 [01:17<43:16, 30.15step/s]
+Training:   2%|▏         | 1708/80000 [01:17<39:04, 33.39step/s]
+Training:   2%|▏         | 1713/80000 [01:17<34:57, 37.33step/s]
+Training:   2%|▏         | 1717/80000 [01:17<56:57, 22.90step/s]
+Training:   2%|▏         | 1720/80000 [01:18<59:54, 21.78step/s]
+Training:   2%|▏         | 1723/80000 [01:18<1:17:32, 16.83step/s]
+Training:   2%|▏         | 1726/80000 [01:18<1:10:40, 18.46step/s]
+Training:   2%|▏         | 1729/80000 [01:18<1:03:35, 20.51step/s]
+Training:   2%|▏         | 1732/80000 [01:18<58:12, 22.41step/s]  
+Training:   2%|▏         | 1735/80000 [01:18<55:21, 23.56step/s]
+Training:   2%|▏         | 1739/80000 [01:18<52:29, 24.85step/s]
+Training:   2%|▏         | 1743/80000 [01:19<49:46, 26.21step/s]
+Training:   2%|▏         | 1746/80000 [01:19<50:13, 25.97step/s]
+Training:   2%|▏         | 1750/80000 [01:19<48:49, 26.71step/s]
+Training:   2%|▏         | 1753/80000 [01:19<47:49, 27.27step/s]
+Training:   2%|▏         | 1756/80000 [01:19<47:42, 27.34step/s]
+Training:   2%|▏         | 1759/80000 [01:19<46:37, 27.97step/s]
+Training:   2%|▏         | 1762/80000 [01:19<46:30, 28.04step/s]
+Training:   2%|▏         | 1766/80000 [01:19<43:42, 29.83step/s]
+Training:   2%|▏         | 1769/80000 [01:19<46:12, 28.21step/s]
+Training:   2%|▏         | 1773/80000 [01:20<52:25, 24.87step/s]
+Training:   2%|▏         | 1776/80000 [01:20<54:57, 23.72step/s]
+Training:   2%|▏         | 1779/80000 [01:20<54:08, 24.08step/s]
+Training:   2%|▏         | 1782/80000 [01:20<51:16, 25.42step/s]
+Training:   2%|▏         | 1785/80000 [01:20<49:44, 26.21step/s]
+Training:   2%|▏         | 1788/80000 [01:20<50:46, 25.68step/s]
+Training:   2%|▏         | 1791/80000 [01:20<48:57, 26.62step/s]
+Training:   2%|▏         | 1794/80000 [01:20<48:37, 26.80step/s]
+Training:   2%|▏         | 1797/80000 [01:21<48:24, 26.93step/s]
+Training:   2%|▏         | 1800/80000 [01:21<49:24, 26.38step/s]
+Training:   2%|▏         | 1804/80000 [01:21<44:11, 29.50step/s]
+Training:   2%|▏         | 1809/80000 [01:21<37:25, 34.82step/s]
+Training:   2%|▏         | 1814/80000 [01:21<33:32, 38.84step/s]
+Training:   2%|▏         | 1818/80000 [01:21<56:16, 23.16step/s]
+Training:   2%|▏         | 1822/80000 [01:22<1:06:26, 19.61step/s]
+Training:   2%|▏         | 1825/80000 [01:22<1:01:37, 21.15step/s]
+Training:   2%|▏         | 1828/80000 [01:22<1:10:29, 18.48step/s]
+Training:   2%|▏         | 1831/80000 [01:22<1:04:01, 20.35step/s]
+Training:   2%|▏         | 1834/80000 [01:22<59:20, 21.96step/s]  
+Training:   2%|▏         | 1837/80000 [01:22<57:21, 22.71step/s]
+Training:   2%|▏         | 1841/80000 [01:22<52:26, 24.84step/s]
+Training:   2%|▏         | 1844/80000 [01:23<51:11, 25.45step/s]
+Training:   2%|▏         | 1847/80000 [01:23<50:33, 25.77step/s]
+Training:   2%|▏         | 1850/80000 [01:23<50:08, 25.98step/s]
+Training:   2%|▏         | 1853/80000 [01:23<50:22, 25.85step/s]
+Training:   2%|▏         | 1856/80000 [01:23<49:15, 26.44step/s]
+Training:   2%|▏         | 1859/80000 [01:23<49:19, 26.40step/s]
+Training:   2%|▏         | 1862/80000 [01:23<48:05, 27.08step/s]
+Training:   2%|▏         | 1865/80000 [01:23<49:44, 26.18step/s]
+Training:   2%|▏         | 1868/80000 [01:23<48:53, 26.63step/s]

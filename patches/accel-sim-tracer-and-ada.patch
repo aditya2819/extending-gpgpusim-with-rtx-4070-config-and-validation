@@ -1,0 +1,80 @@
+diff --git a/gpu-simulator/ISA_Def/ampere_opcode.h b/gpu-simulator/ISA_Def/ampere_opcode.h
+index afc997d..008a150 100644
+--- a/gpu-simulator/ISA_Def/ampere_opcode.h
++++ b/gpu-simulator/ISA_Def/ampere_opcode.h
+@@ -11,6 +11,7 @@
+ 
+ #define AMPERE_RTX_BINART_VERSION 86
+ #define AMPERE_A100_BINART_VERSION 80
++#define ADA_RTX_BINART_VERSION 89  // Ada Lovelace: Ampere SASS ISA (+FP8, unused here)
+ 
+ // TO DO: moving this to a yml or def files
+ 
+diff --git a/gpu-simulator/trace-driven/trace_driven.cc b/gpu-simulator/trace-driven/trace_driven.cc
+index 4b070ed..fb1f66b 100644
+--- a/gpu-simulator/trace-driven/trace_driven.cc
++++ b/gpu-simulator/trace-driven/trace_driven.cc
+@@ -199,7 +199,8 @@ trace_kernel_info_t::trace_kernel_info_t(dim3 gridDim, dim3 blockDim,
+   if (kernel_trace_info->binary_verion == HOPPER_H100_BINART_VERSION)
+     OpcodeMap = &Hopper_OpcodeMap;
+   else if (kernel_trace_info->binary_verion == AMPERE_RTX_BINART_VERSION ||
+-           kernel_trace_info->binary_verion == AMPERE_A100_BINART_VERSION)
++           kernel_trace_info->binary_verion == AMPERE_A100_BINART_VERSION ||
++           kernel_trace_info->binary_verion == ADA_RTX_BINART_VERSION)
+     OpcodeMap = &Ampere_OpcodeMap;
+   else if (kernel_trace_info->binary_verion == VOLTA_BINART_VERSION)
+     OpcodeMap = &Volta_OpcodeMap;
+diff --git a/util/tracer_nvbit/tracer_tool/tracer_tool.cu b/util/tracer_nvbit/tracer_tool/tracer_tool.cu
+index 5db9ff7..e6b658f 100644
+--- a/util/tracer_nvbit/tracer_tool/tracer_tool.cu
++++ b/util/tracer_nvbit/tracer_tool/tracer_tool.cu
+@@ -91,6 +91,8 @@ bool skip_tma_mem = false;
+ bool allow_reg_val_tracing = true;
+ /* used to select region of interest when active from start is 0 */
+ bool active_region = true;
++// cuProfilerStart/Stop state, used when ACTIVE_FROM_START=0 (patched)
++bool profiler_region = false;
+ 
+ /* Should we terminate the program once we are done tracing? */
+ int terminate_after_limit_number_of_kernels_reached = 0;
+@@ -652,10 +654,22 @@ static void enter_kernel_launch(CUcontext ctx, CUfunction func,
+ 
+   // Mark if the kernel should be traced
+   std::string func_name = std::string(nvbit_get_func_name(ctx, func, true));
+-  if (active_from_start && should_trace_kernel(ctx_kernelid[ctx], func_name))
+-    active_region = nvbit_instrumentation_enabled;
+-  else
+-    active_region = false;
++  if (active_from_start)
++    active_region = should_trace_kernel(ctx_kernelid[ctx], func_name) &&
++                    nvbit_instrumentation_enabled;
++  else  // patched: honour the cuProfilerStart/Stop region
++    active_region = profiler_region && nvbit_instrumentation_enabled;
++
++  // patched: TRACE_SKIP_REGEX = kernels that run uninstrumented (e.g. ones
++  // that deadlock under NVBit); they are left out of the trace entirely.
++  {
++    static const char *skip_env = std::getenv("TRACE_SKIP_REGEX");
++    static const std::regex skip_re(skip_env ? skip_env : "$^");
++    if (active_region && skip_env && std::regex_search(func_name, skip_re)) {
++      printf("TRACER: skipping (TRACE_SKIP_REGEX) %s\n", func_name.c_str());
++      active_region = false;
++    }
++  }
+ 
+   // Terminate tracing if the limit number of kernels is reached
+   if (terminate_after_limit_number_of_kernels_reached && g_max_kernel_id != 0 &&
+@@ -1019,11 +1033,13 @@ void nvbit_at_cuda_event(CUcontext ctx, int is_exit, nvbit_api_cuda_t cbid,
+   // For cuProfiler, we need to set the active region accordingly
+   case API_CUDA_cuProfilerStart: {
+     if (is_exit && !active_from_start) {
++      profiler_region = true;
+       active_region = nvbit_instrumentation_enabled;
+     }
+   } break;
+   case API_CUDA_cuProfilerStop: {
+     if (is_exit && !active_from_start) {
++      profiler_region = false;
+       active_region = false;
+     }
+   } break;

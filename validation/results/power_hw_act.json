@@ -1,0 +1,28 @@
+{
+  "model": "act",
+  "mark": "model.encoder.layers.1",
+  "kernels_per_window": 18,
+  "window_time_us": 411.9301452636719,
+  "replays": 35000,
+  "seconds": 15.0,
+  "idle": {
+    "samples": 132,
+    "power_W": 8.640757575757576,
+    "sm_clock_MHz": 310.0,
+    "mem_clock_MHz": 6001.0,
+    "util_pct": 18.734848484848484,
+    "temp_C": 52.032575757575756
+  },
+  "active": {
+    "samples": 121,
+    "power_W": 120.53115702479339,
+    "sm_clock_MHz": 2457.5206611570247,
+    "mem_clock_MHz": 8201.0,
+    "util_pct": 99.74380165289256,
+    "temp_C": 85.3289256198347
+  },
+  "dynamic_power_W": 111.89039944903581,
+  "energy_per_window_uJ": 49650.41702202159,
+  "dynamic_energy_per_window_uJ": 46091.02849865159,
+  "note": "board power (nvidia-smi power.draw); clocks unlocked (boost); includes softmax kernel"
+}
