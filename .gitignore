@@ -1,5 +1,6 @@
-# model weights (see models/README.md)
-models/*/
+# model weights (placeholders in models/, see models/README.md)
+models/**/model.safetensors
+models/**/.cache/
 # local archives / editor settings
 *.zip
 .vscode/
