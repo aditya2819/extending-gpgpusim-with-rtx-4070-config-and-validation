@@ -8,6 +8,9 @@
 # --clock-control base      : ncu's default; locks GPU clocks to base so runs are repeatable.
 #                             Cycle counts (gpc__cycles_elapsed.max) are what gets compared, and
 #                             the actual SM clock is recorded so times can be related to cycles.
+# --cache-control none      : keep caches warm between kernels, as in the simulator (which runs the
+#                             window's kernels back to back and never flushes L2). ncu's default
+#                             (all) flushes every cache before each kernel.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 source "$HERE/windows.sh"
 source ~/lerobot-env/bin/activate
@@ -17,7 +20,7 @@ mkdir -p "$HERE/results"
 for m in ${@:-act tdmpc smolvla}; do
   for rep in 1 2 3; do
     out="$HERE/results/ncu_${m}_layer_rep${rep}.csv"
-    ncu --profile-from-start off --clock-control base --metrics $METRICS --csv --page raw \
+    ncu --profile-from-start off --clock-control base --cache-control none --metrics $METRICS --csv --page raw \
         python "$HERE/workload.py" --model "$m" --mark "${WINDOW[$m]}" > "$out.tmp" 2> "$HERE/results/ncu_${m}_layer_rep${rep}.err"
     if grep -q ERR_NVGPUCTRPERM "$out.tmp" "$HERE/results/ncu_${m}_layer_rep${rep}.err"; then
       echo "[$m] ERR_NVGPUCTRPERM: enable GPU performance counter access in the NVIDIA Control Panel"; rm -f "$out.tmp"; exit 1

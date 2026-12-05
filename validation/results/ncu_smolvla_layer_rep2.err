@@ -1,2 +1,2 @@
 [transformers] `torch_dtype` is deprecated! Use `dtype` instead!
-Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  16%|█▌        | 78/489 [00:00<00:00, 770.46it/s]Loading weights:  35%|███▍      | 169/489 [00:00<00:00, 843.12it/s]Loading weights:  71%|███████▏  | 349/489 [00:00<00:00, 1275.64it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 1369.32it/s]
+Loading weights:   0%|          | 0/489 [00:00<?, ?it/s]Loading weights:  47%|████▋     | 230/489 [00:00<00:00, 2281.48it/s]Loading weights:  94%|█████████▍| 460/489 [00:00<00:00, 2285.11it/s]Loading weights: 100%|██████████| 489/489 [00:00<00:00, 2323.33it/s]
