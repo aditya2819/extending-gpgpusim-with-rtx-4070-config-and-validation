@@ -2,12 +2,12 @@
 
 | Model window | Sim clocks | Kernels | Sim cycles | HW cycles | Total error | Per-kernel MAPE | Pearson r |
 |---|---|---|---|---|---|---|---|
-| act | config clocks 1605 MHz core/L2 | 17 | 4,880,024 | 955,757 | +410.6% | 254.2% | 0.837 |
-| tdmpc | config clocks 1605 MHz core/L2 | 35 | 2,602,570 | 748,925 | +247.5% | 84.9% | 0.980 |
-| smolvla | config clocks 1605 MHz core/L2 | 75 | 765,279 | 564,431 | +35.6% | 31.6% | 0.849 |
-| act | clocks matched to ncu base lock: 1283 MHz core, 1092 MHz L2 | 17 | 4,962,857 | 955,757 | +419.3% | 254.3% | 0.840 |
-| tdmpc | clocks matched to ncu base lock: 1283 MHz core, 1092 MHz L2 | 35 | 2,646,247 | 748,925 | +253.3% | 86.9% | 0.980 |
-| smolvla | clocks matched to ncu base lock: 1283 MHz core, 1092 MHz L2 | 75 | 761,564 | 564,431 | +34.9% | 31.6% | 0.843 |
+| act | config clocks 1605 MHz core/L2 | 17 | 955,658 | 908,009 | +5.2% | 8.6% | 0.997 |
+| tdmpc | config clocks 1605 MHz core/L2 | 35 | 703,775 | 665,418 | +5.8% | 7.5% | 0.993 |
+| smolvla | config clocks 1605 MHz core/L2 | 75 | 515,045 | 502,620 | +2.5% | 15.1% | 0.933 |
+| act | clocks matched to ncu base lock: 1283 MHz core, 1092 MHz L2 | 17 | 978,579 | 908,009 | +7.8% | 10.2% | 0.995 |
+| tdmpc | clocks matched to ncu base lock: 1283 MHz core, 1092 MHz L2 | 35 | 710,249 | 665,418 | +6.7% | 7.4% | 0.991 |
+| smolvla | clocks matched to ncu base lock: 1283 MHz core, 1092 MHz L2 | 75 | 506,974 | 502,620 | +0.9% | 14.3% | 0.925 |
 
 Cycles: simulator `gpu_sim_cycle` per kernel vs Nsight Compute `gpc__cycles_elapsed.max` (mean of 3 repetitions, ncu clock-control base: SM 1.28 GHz, L2 1.09 GHz). Kernels paired in launch order.
 Excluded from both sides: kernels matching `softmax_warp_forward` (deadlock under NVBit tracing).
@@ -16,37 +16,37 @@ Excluded from both sides: kernels matching `softmax_warp_forward` (deadlock unde
 
 | Model | Kernel | Count | Sim cycles | HW cycles | Error |
 |---|---|---|---|---|---|
-| act | `ampere_sgemm_128x64_tn` | 2 | 2,186,537 | 454,922 | +380.6% |
-| act | `ampere_sgemm_128x32_tn` | 4 | 2,547,972 | 263,136 | +868.3% |
-| act | `ampere_sgemm_128x128_nn` | 1 | 67,330 | 74,050 | -9.1% |
-| act | `vectorized_elementwise_kernel` | 5 | 67,431 | 64,765 | +4.1% |
-| act | `ampere_sgemm_128x128_tn` | 1 | 42,346 | 41,936 | +1.0% |
-| act | `reduce_kernel` | 1 | 16,901 | 25,525 | -33.8% |
-| act | `vectorized_layer_norm_kernel` | 2 | 24,284 | 23,078 | +5.2% |
-| act | `elementwise_kernel` | 1 | 10,056 | 8,345 | +20.5% |
-| smolvla | `vectorized_elementwise_kernel` | 34 | 215,375 | 163,225 | +31.9% |
-| smolvla | `elementwise_kernel` | 24 | 163,796 | 145,627 | +12.5% |
-| smolvla | `Kernel2` | 5 | 156,492 | 92,533 | +69.1% |
-| smolvla | `ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn` | 3 | 141,612 | 79,423 | +78.3% |
-| smolvla | `ampere_sgemm_128x128_tn` | 1 | 21,803 | 26,661 | -18.2% |
-| smolvla | `reduce_kernel` | 2 | 17,059 | 20,586 | -17.1% |
-| smolvla | `CatArrayBatchedCopy` | 2 | 23,315 | 20,019 | +16.5% |
-| smolvla | `unrolled_elementwise_kernel` | 2 | 11,546 | 10,027 | +15.2% |
-| smolvla | `elementwise_kernel_with_index` | 2 | 10,566 | 6,330 | +66.9% |
-| tdmpc | `ampere_sgemm_128x64_tn` | 5 | 2,223,723 | 363,042 | +512.5% |
-| tdmpc | `ampere_sgemm_32x128_tn` | 5 | 142,315 | 111,991 | +27.1% |
-| tdmpc | `vectorized_elementwise_kernel` | 10 | 111,150 | 108,848 | +2.1% |
-| tdmpc | `vectorized_layer_norm_kernel` | 5 | 86,845 | 80,261 | +8.2% |
-| tdmpc | `gemv2T_kernel_val` | 5 | 52,399 | 62,799 | -16.6% |
-| tdmpc | `elementwise_kernel` | 5 | 29,815 | 21,983 | +35.6% |
+| act | `ampere_sgemm_128x64_tn` | 2 | 503,933 | 453,443 | +11.1% |
+| act | `ampere_sgemm_128x32_tn` | 4 | 290,317 | 262,105 | +10.8% |
+| act | `ampere_sgemm_128x128_nn` | 1 | 65,979 | 71,900 | -8.2% |
+| act | `ampere_sgemm_128x128_tn` | 1 | 38,875 | 39,936 | -2.7% |
+| act | `vectorized_elementwise_kernel` | 5 | 42,708 | 38,935 | +9.7% |
+| act | `vectorized_layer_norm_kernel` | 2 | 19,369 | 19,666 | -1.5% |
+| act | `reduce_kernel` | 1 | 10,495 | 14,665 | -28.4% |
+| act | `elementwise_kernel` | 1 | 6,903 | 7,359 | -6.2% |
+| smolvla | `vectorized_elementwise_kernel` | 34 | 128,829 | 137,372 | -6.2% |
+| smolvla | `elementwise_kernel` | 24 | 107,704 | 126,907 | -15.1% |
+| smolvla | `Kernel2` | 5 | 131,302 | 86,940 | +51.0% |
+| smolvla | `ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn` | 3 | 75,572 | 77,251 | -2.2% |
+| smolvla | `ampere_sgemm_128x128_tn` | 1 | 19,880 | 22,626 | -12.1% |
+| smolvla | `CatArrayBatchedCopy` | 2 | 18,689 | 19,641 | -4.8% |
+| smolvla | `reduce_kernel` | 2 | 12,540 | 17,056 | -26.5% |
+| smolvla | `unrolled_elementwise_kernel` | 2 | 6,773 | 8,962 | -24.4% |
+| smolvla | `elementwise_kernel_with_index` | 2 | 5,685 | 5,865 | -3.1% |
+| tdmpc | `ampere_sgemm_128x64_tn` | 5 | 387,610 | 357,505 | +8.4% |
+| tdmpc | `ampere_sgemm_32x128_tn` | 5 | 118,389 | 107,925 | +9.7% |
+| tdmpc | `vectorized_elementwise_kernel` | 10 | 70,722 | 70,568 | +0.2% |
+| tdmpc | `vectorized_layer_norm_kernel` | 5 | 78,124 | 69,821 | +11.9% |
+| tdmpc | `gemv2T_kernel_val` | 5 | 37,631 | 39,578 | -4.9% |
+| tdmpc | `elementwise_kernel` | 5 | 17,773 | 20,022 | -11.2% |
 
 ## Power and energy per window
 
 | Model | Sim avg power (W) | HW avg power (W) | Sim dynamic (W) | HW dynamic (W) | Sim window time (us) | HW window time (us) | Sim energy (uJ) | Sim power x HW time (uJ) | HW energy (uJ) | HW idle (W) | HW SM clock (MHz) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| act | 67.2 | 120.5 | 10.0 | 111.9 | 3868 | 412 | 259,881 | 55,669 | 49,650 | 8.6 | 2458 |
-| tdmpc | 66.3 | 117.0 | 11.5 | 107.9 | 2063 | 284 | 136,802 | 42,148 | 33,282 | 9.1 | 2542 |
-| smolvla | 60.2 | 53.6 | 9.0 | 43.2 | 594 | 192 | 35,763 | 26,388 | 10,297 | 10.4 | 2595 |
+| act | 112.6 | 120.5 | 46.8 | 111.9 | 763 | 412 | 85,871 | 79,570 | 49,650 | 8.6 | 2458 |
+| tdmpc | 105.4 | 117.0 | 40.6 | 107.9 | 554 | 284 | 58,342 | 54,425 | 33,282 | 9.1 | 2542 |
+| smolvla | 67.7 | 53.6 | 13.2 | 43.2 | 395 | 192 | 26,748 | 25,539 | 10,297 | 10.4 | 2595 |
 
 - Simulated: AccelWattch (SASS-sim mode) on the base-clock run (1283 MHz core). Energy = sum over kernels of kernel average power x simulated kernel time. *Sim power x HW time* re-weights the same per-kernel power by the real kernel durations (Nsight Compute cycles at 1283 MHz), separating power-model error from timing error. Dynamic = total minus AccelWattch constant, static and idle-SM power.
 - Hardware: board power from nvidia-smi while the captured window is replayed back to back as a CUDA graph for 15 s (power_hw.py); dynamic = active minus idle board power. Clocks are not locked (boost), so the hardware window runs faster and at higher voltage than the 1283 MHz simulation.
@@ -57,15 +57,15 @@ Excluded from both sides: kernels matching `softmax_warp_forward` (deadlock unde
 
 | Component | act | tdmpc | smolvla |
 |---|---|---|---|
-| Constant | 48.1% | 48.7% | 53.7% |
-| Static (leakage) | 30.2% | 25.9% | 20.0% |
-| Idle SMs | 6.8% | 8.1% | 11.4% |
-| Register file | 7.2% | 8.1% | 3.6% |
-| Memory controller + DRAM | 1.6% | 1.4% | 3.9% |
-| Compute units (INT/FP/SFU/tensor) | 2.9% | 3.7% | 2.8% |
-| L1 / shared / caches | 1.3% | 1.9% | 2.8% |
-| L2 + interconnect | 1.0% | 1.1% | 1.3% |
-| Scheduler + pipeline | 0.9% | 1.0% | 0.6% |
+| Constant | 28.7% | 30.7% | 47.8% |
+| Static (leakage) | 28.3% | 29.1% | 24.5% |
+| Register file | 21.5% | 19.0% | 4.8% |
+| Compute units (INT/FP/SFU/tensor) | 8.4% | 8.5% | 3.7% |
+| Idle SMs | 1.4% | 1.7% | 8.3% |
+| Memory controller + DRAM | 2.9% | 1.9% | 4.8% |
+| L1 / shared / caches | 3.9% | 4.4% | 3.8% |
+| Scheduler + pipeline | 2.5% | 2.4% | 0.8% |
+| L2 + interconnect | 2.5% | 2.4% | 1.7% |
 
 ### Reading the power results
 

@@ -9,6 +9,35 @@ All errors compare simulated cycles against Nsight Compute hardware cycles for t
 - **r:** the Pearson correlation of per-kernel cycles.
 
 Only v1.0 and v1.4 commit a full set of simulator logs and results (`validation/results`). The numbers for v1.1–v1.3 are recorded in this file.
+## v1.4: SmolVLA spin loops
+
+**Problem.** SmolVLA was still +20.9%. Almost all of that came from one kernel, `ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn`, at 127,464 simulated vs 27,851 hardware cycles (+358%). It is a bf16 split-K GEMM with the same semaphore spin as the SGEMMs fixed in v1.3, but v1.3's spin list only covered kernels found in ACT.
+
+**Fix.**
+- Ran [spinlock/detect.sh](validation/spinlock/detect.sh) on SmolVLA over its first inference step (launches 0–3000, two passes of ~65 min each).
+- The tracer and the spinlock tool number kernel launches differently. A first attempt using the traced window's launch IDs therefore matched no kernels.
+- Two new spin loops were found:
+
+| Kernel | Spin instructions |
+|---|---|
+| `ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64x5_tn` | 551–553 |
+| `ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_stages_32x1_tn` | 649–651 |
+
+They were merged into [spinlock_instructions.txt](validation/spinlock/spinlock_instructions.txt), and SmolVLA was re-traced. All three models were then re-simulated at both clock settings, which regenerated every log and [summary.md](validation/results/summary.md).
+
+**Result.** The bf16 GEMM family is now −2.2%.
+
+| Model | Total error | MAPE | r | At 1605 MHz |
+|---|---|---|---|---|
+| ACT | +7.8% | 10.2% | 0.995 | +5.2% |
+| TD-MPC | +6.7% | 7.4% | 0.991 | +5.8% |
+| SmolVLA | +20.9% → **+0.9%** | 19.2% → **14.3%** | 0.764 → **0.925** | +2.5% |
+
+**Still open.**
+- SmolVLA's CUTLASS `Kernel2` (wmma) kernels are +51%. No spin loop was found in them, so tensor-core timing in `trace.config` is the likely cause.
+- `reduce_kernel` is 25–30% too fast.
+- AccelWattch power is not calibrated for this GPU: the only calibrated model is for Volta.
+
 ## v1.3: Spin-wait loops in split-K GEMMs, L1 livelock fix
 
 **Problem.** After v1.2 almost all of the remaining error was in narrow-tile cuBLAS SGEMMs: ACT `sgemm_128x32_tn` +990% and `128x64_tn` +420%, TD-MPC `128x64_tn` +597%.

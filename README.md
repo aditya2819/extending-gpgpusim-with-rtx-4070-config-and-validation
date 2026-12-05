@@ -13,6 +13,8 @@ configs/SM89_RTX4070_Laptop/   the simulator config (the main contribution)
   accelwattch_sass_sim.xml     AccelWattch power model (Volta-calibrated; see notes)
 validation/                    tracing, simulation, profiling and comparison pipeline
   results/                     simulator logs, Nsight Compute CSVs, power measurements, summary.md
+  ubench/                      latency / bandwidth microbenchmarks used to calibrate the config
+  spinlock/                    spin-wait loop detection for split-K GEMMs (list used by the tracer)
 lerobot/                       LeRobot evaluation / TD-MPC training scripts and their results
 models/                        where the policy checkpoints go (weights are not committed)
 patches/                       local patches to Accel-Sim and GPGPU-Sim
@@ -35,23 +37,39 @@ Window definitions are in [validation/windows.sh](validation/windows.sh).
 
 | Model | Kernels | Sim cycles | HW cycles | Total error | Per-kernel MAPE | Pearson r |
 |---|---|---|---|---|---|---|
-| ACT | 17 | 4,962,857 | 955,757 | +419% | 254% | 0.84 |
-| TD-MPC | 35 | 2,646,247 | 748,925 | +253% | 87% | 0.98 |
-| SmolVLA | 75 | 761,564 | 564,431 | +35% | 32% | 0.84 |
+| ACT | 17 | 978,579 | 908,009 | +7.8% | 10.2% | 0.995 |
+| TD-MPC | 35 | 710,249 | 665,418 | +6.7% | 7.4% | 0.991 |
+| SmolVLA | 75 | 506,974 | 502,620 | +0.9% | 14.3% | 0.925 |
 
-- Most of the error comes from the narrow-tile cuBLAS SGEMMs (`ampere_sgemm_128x64` / `128x32`), which are overestimated 4-10x. `sgemm_128x128` is within 10%, and elementwise / layer-norm kernels are mostly within ±35%.
-- Power: AccelWattch reports 60-67 W per window against 54-120 W measured on the board. 75-85% of the simulated energy is constant, static and idle power. The only calibrated AccelWattch model is for Volta, so absolute watts are not calibrated for this GPU.
+At the config clocks (1605 MHz) the totals are +5.2%, +5.8% and +2.5%.
 
-Full tables, per-kernel-family breakdown and power components: [validation/results/summary.md](validation/results/summary.md). Plot: [validation/results/correlation.png](validation/results/correlation.png).
+- cuBLAS SGEMMs are within about ±12% per kernel family, and the bf16 tensor-core GEMM in SmolVLA is within 3%. Elementwise and layer-norm kernels are mostly within ±15%. Reductions run 25-30% too fast.
+- The largest remaining per-kernel error is SmolVLA's CUTLASS `Kernel2` (wmma) at +51%, which is why SmolVLA's MAPE is higher than its total error.
+- Power: AccelWattch reports 68-113 W per window against 54-120 W measured on the board. The only calibrated AccelWattch model is for Volta, so absolute watts are not calibrated for this GPU.
+
+### Versions
+
+Each version fixes the largest error left by the previous one. They are tagged in git; [CHANGELOG.md](CHANGELOG.md) describes each version's problem, fix and measured effect.
+
+| Version | Fix | ACT | TD-MPC | SmolVLA |
+|---|---|---|---|---|
+| v1.0 | Initial config (RTX 3070 latencies) | +419% | +253% | +35% |
+| v1.1 | Same measurement setup: Nsight Compute keeps caches warm (`--cache-control none`) like the simulator | +447% | +298% | +52% |
+| v1.2 | Microbenchmark calibration ([validation/ubench](validation/ubench)): launch overhead, L1 / shared / L2 / DRAM latency, 32 L2 slices, ALU latencies | +494% | +323% | +16.1% |
+| v1.3 | Spin-wait loops in split-K GEMMs kept to one iteration in traces ([validation/spinlock](validation/spinlock)), and an L1 replacement livelock fixed (`-gpgpu_l1_cache_write_ratio 0`) | +7.8% | +6.7% | +20.9% |
+| v1.4 | Spin loops in SmolVLA's bf16 GEMMs added to the list | +7.8% | +6.7% | **+0.9%** |
+
+v1.1 and v1.2 made ACT and TD-MPC look worse. Once measurements matched and memory timing was correct, nearly all the remaining error was in split-K SGEMMs, which is what led to the spin-loop fix in v1.3.
 
 ## Reproducing
 
 Environment used: Windows 11 + WSL2 Ubuntu 24.04, CUDA 12.8, RTX 4070 Laptop (55 W), LeRobot in `~/lerobot-env`, Accel-Sim in `~/tools/accel-sim-framework`.
 
-1. **Simulator.** Clone with submodules (`git clone --recursive`). Build [Accel-Sim](https://github.com/accel-sim/accel-sim-framework) after applying [patches/accel-sim-tracer-and-ada.patch](patches/accel-sim-tracer-and-ada.patch). The patch maps sm_89 binaries onto the Ampere opcode table and adds two NVBit tracer options: region-based tracing, and `TRACE_SKIP_REGEX`, which runs matching kernels uninstrumented.
+1. **Simulator.** Clone with submodules (`git clone --recursive`). Build [Accel-Sim](https://github.com/accel-sim/accel-sim-framework) after applying [patches/accel-sim-tracer-and-ada.patch](patches/accel-sim-tracer-and-ada.patch). The patch maps sm_89 binaries onto the Ampere opcode table and adds two NVBit tracer options: region-based tracing, and `TRACE_SKIP_REGEX`, which runs matching kernels uninstrumented. It also fixes a tracer crash when spin-loop handling is on and a kernel is missing from the spin list.
 2. **Models.** See [models/README.md](models/README.md).
 3. **Pipeline** (from WSL, in `validation/`):
    ```bash
+   bash spinlock/detect.sh act       # optional: re-detect spin loops (~1 h per model; list is committed)
    bash trace_all.sh                 # NVBit traces of each window -> ~/gpusim-work/traces
    bash profile_hw.sh                # Nsight Compute, 3 repetitions, base clocks (needs GPU counter access)
    CLOCKS=base bash simulate.sh      # Accel-Sim + AccelWattch at the ncu base clocks
@@ -59,10 +77,11 @@ Environment used: Windows 11 + WSL2 Ubuntu 24.04, CUDA 12.8, RTX 4070 Laptop (55
    bash power_hw.sh                  # real board power while replaying each window as a CUDA graph
    python compare.py                 # writes results/summary.md, compare_*.csv, correlation.png
    ```
+4. **Microbenchmarks** (optional, in `validation/ubench/`): `bash ubench.sh trace|profile|sim [bench]`, then `python compare_ubench.py`.
 
 ## Notes and limitations
 
-- Pipeline, cache and DRAM latencies are the RTX 3070 (Ampere) values and have not been calibrated for Ada. That includes `-gpgpu_kernel_launch_latency 5000`, which sets a ~5K-cycle minimum on tiny kernels, and `-gpgpu_l2_rop_latency`.
+- Memory latencies and kernel launch overhead are calibrated with microbenchmarks. Pipeline and functional-unit latencies (`trace.config`) are still the RTX 3070 (Ampere) values; FMA throughput matches hardware within 2%.
+- Spin-loop handling keeps one iteration of each wait, so GEMMs whose blocks wait much longer on real hardware can come out slightly too fast.
 - `softmax_warp_forward` deadlocks under NVBit, so it is skipped on both the simulator side and the Nsight Compute side.
 - Hardware power was measured at boost clocks (~2.5 GHz) because locking clocks needs driver-level changes.
-- The ACT run at the 1605 MHz config clocks livelocked at kernel 1323. Those kernels were simulated separately and merged; the base-clock run completed in one piece.
