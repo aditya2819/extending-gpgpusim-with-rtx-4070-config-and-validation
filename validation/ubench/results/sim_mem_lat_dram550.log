@@ -1,0 +1,2416 @@
+Accel-Sim [build accelsim-commit-7ba54de_modified_0.0_26-11-30-22-50-52]
+
+        *** GPGPU-Sim Simulator Version 4.2.0  [build gpgpu-sim_git-commit-4195dd4f_modified_0.0.] ***
+
+
+GPGPU-Sim: Configuration options:
+
+-save_embedded_ptx                      0 # saves ptx files embedded in binary as <n>.ptx
+-keep                                   0 # keep intermediate files created by GPGPU-Sim when interfacing with external programs
+-gpgpu_ptx_save_converted_ptxplus                    0 # Saved converted ptxplus to a file
+-gpgpu_occupancy_sm_number                   89 # The SM number to pass to ptxas when getting register usage for computing GPU occupancy. This parameter is required in the config.
+-ptx_opcode_latency_int           4,4,4,4,21 # Opcode latencies for integers <ADD,MAX,MUL,MAD,DIV,SHFL>Default 1,1,19,25,145,32
+-ptx_opcode_latency_fp           4,4,4,4,39 # Opcode latencies for single precision floating points <ADD,MAX,MUL,MAD,DIV>Default 1,1,1,1,30
+-ptx_opcode_latency_dp      54,54,54,54,330 # Opcode latencies for double precision floating points <ADD,MAX,MUL,MAD,DIV>Default 8,8,8,8,335
+-ptx_opcode_latency_sfu                   23 # Opcode latencies for SFU instructionsDefault 8
+-ptx_opcode_latency_tesnor                   64 # Opcode latencies for Tensor instructionsDefault 64
+-ptx_opcode_initiation_int            2,2,2,2,2 # Opcode initiation intervals for integers <ADD,MAX,MUL,MAD,DIV,SHFL>Default 1,1,4,4,32,4
+-ptx_opcode_initiation_fp            1,1,1,1,2 # Opcode initiation intervals for single precision floating points <ADD,MAX,MUL,MAD,DIV>Default 1,1,1,1,5
+-ptx_opcode_initiation_dp      64,64,64,64,130 # Opcode initiation intervals for double precision floating points <ADD,MAX,MUL,MAD,DIV>Default 8,8,8,8,130
+-ptx_opcode_initiation_sfu                    8 # Opcode initiation intervals for sfu instructionsDefault 8
+-ptx_opcode_initiation_tensor                   64 # Opcode initiation intervals for tensor instructionsDefault 64
+-cdp_latency         7200,8000,100,12000,1600 # CDP API latency <cudaStreamCreateWithFlags, cudaGetParameterBufferV2_init_perWarp, cudaGetParameterBufferV2_perKernel, cudaLaunchDeviceV2_init_perWarp, cudaLaunchDevicV2_perKernel>Default 7200,8000,100,12000,1600
+-network_mode                           2 # Interconnection network mode
+-inter_config_file                   mesh # Interconnection network config file
+-icnt_in_buffer_limit                  512 # in_buffer_limit
+-icnt_out_buffer_limit                  512 # out_buffer_limit
+-icnt_subnets                           2 # subnets
+-icnt_arbiter_algo                      1 # arbiter_algo
+-icnt_verbose                           0 # inct_verbose
+-icnt_grant_cycles                      1 # grant_cycles
+-gpgpu_ptx_use_cuobjdump                    1 # Use cuobjdump to extract ptx and sass from binaries
+-gpgpu_experimental_lib_support                    0 # Try to extract code from cuda libraries [Broken because of unknown cudaGetExportTable]
+-checkpoint_option                      0 #  checkpointing flag (0 = no checkpoint)
+-checkpoint_kernel                      1 #  checkpointing during execution of which kernel (1- 1st kernel)
+-checkpoint_CTA                         0 #  checkpointing after # of CTA (< less than total CTA)
+-resume_option                          0 #  resume flag (0 = no resume)
+-resume_kernel                          0 #  Resume from which kernel (1= 1st kernel)
+-resume_CTA                             0 #  resume from which CTA 
+-checkpoint_CTA_t                       0 #  resume from which CTA 
+-checkpoint_insn_Y                      0 #  resume from which CTA 
+-gpgpu_ptx_convert_to_ptxplus                    0 # Convert SASS (native ISA) to ptxplus and run ptxplus
+-gpgpu_ptx_force_max_capability                   89 # Force maximum compute capability
+-gpgpu_ptx_inst_debug_to_file                    0 # Dump executed instructions' debug information to file
+-gpgpu_ptx_inst_debug_file       inst_debug.txt # Executed instructions' debug output file
+-gpgpu_ptx_inst_debug_thread_uid                    1 # Thread UID for executed instructions' debug output
+-gpgpu_simd_model                       1 # 1 = post-dominator
+-gpgpu_shader_core_pipeline              1536:32 # shader core pipeline config, i.e., {<nthread>:<warpsize>}
+-gpgpu_tex_cache:l1  N:4:128:256,L:R:m:N:L,T:512:8,128:2 # per-shader L1 texture cache  (READ-ONLY) config  {<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>,<mshr>:<N>:<merge>,<mq>:<rf>}
+-gpgpu_const_cache:l1 N:128:64:8,L:R:f:N:L,S:2:64,4 # per-shader L1 constant memory cache  (READ-ONLY) config  {<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>,<mshr>:<N>:<merge>,<mq>} 
+-gpgpu_cache:il1     N:64:128:16,L:R:f:N:L,S:2:48,4 # shader L1 instruction cache config  {<sector?>:<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>:<set_index_fn>,<mshr>:<N>:<merge>,<mq>} 
+-gpgpu_cache:dl1     S:4:128:256,L:T:m:L:L,A:384:48,16:0,32 # per-shader L1 data cache config  {<sector?>:<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>:<set_index_fn>,<mshr>:<N>:<merge>,<mq>:<fifo_entry>,<data_port_width> | none}
+-gpgpu_l1_cache_write_ratio                   25 # L1D write ratio
+-gpgpu_l1_banks                         4 # The number of L1 cache banks
+-gpgpu_l1_banks_byte_interleaving                   32 # l1 banks byte interleaving granularity
+-gpgpu_l1_banks_hashing_function                    0 # l1 banks hashing function
+-gpgpu_l1_latency                      34 # L1 Hit Latency
+-gpgpu_smem_latency                    30 # smem Latency
+-gpgpu_cache:dl1PrefL1                 none # per-shader L1 data cache config  {<sector?>:<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>:<set_index_fn>,<mshr>:<N>:<merge>,<mq>:<fifo_entry>,<data_port_width> | none}
+-gpgpu_cache:dl1PrefShared                 none # per-shader L1 data cache config  {<sector?>:<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>:<set_index_fn>,<mshr>:<N>:<merge>,<mq>:<fifo_entry>,<data_port_width> | none}
+-gpgpu_gmem_skip_L1D                    0 # global memory access skip L1D cache (implements -Xptxas -dlcm=cg, default=no skip)
+-gpgpu_perfect_mem                      0 # enable perfect memory mode (no cache miss)
+-n_regfile_gating_group                    4 # group of lanes that should be read/written together)
+-gpgpu_clock_gated_reg_file                    0 # enable clock gated reg file for power calculations
+-gpgpu_clock_gated_lanes                    0 # enable clock gated lanes for power calculations
+-gpgpu_shader_registers                65536 # Number of registers per shader core. Limits number of concurrent CTAs. (default 8192)
+-gpgpu_registers_per_block                65536 # Maximum number of registers per CTA. (default 8192)
+-gpgpu_ignore_resources_limitation                    0 # gpgpu_ignore_resources_limitation (default 0)
+-gpgpu_shader_cta                      24 # Maximum number of concurrent CTAs in shader (default 32)
+-gpgpu_num_cta_barriers                   16 # Maximum number of named barriers per CTA (default 16)
+-gpgpu_n_clusters                      36 # number of processing clusters
+-gpgpu_n_cores_per_cluster                    1 # number of simd cores per cluster
+-gpgpu_n_cluster_ejection_buffer_size                   32 # number of packets in ejection buffer
+-gpgpu_n_ldst_response_buffer_size                    2 # number of response packets in ld/st unit ejection buffer
+-gpgpu_shmem_per_block                49152 # Size of shared memory per thread block or CTA (default 48kB)
+-gpgpu_shmem_size                  102400 # Size of shared memory per shader core (default 16kB)
+-gpgpu_shmem_option      0,8,16,32,64,100 # Option list of shared memory sizes
+-gpgpu_unified_l1d_size                  128 # Size of unified data cache(L1D + shared memory) in KB
+-gpgpu_adaptive_cache_config                    1 # adaptive_cache_config
+-gpgpu_shmem_sizeDefault               102400 # Size of shared memory per shader core (default 16kB)
+-gpgpu_shmem_size_PrefL1                16384 # Size of shared memory per shader core (default 16kB)
+-gpgpu_shmem_size_PrefShared                16384 # Size of shared memory per shader core (default 16kB)
+-gpgpu_shmem_num_banks                   32 # Number of banks in the shared memory in each shader core (default 16)
+-gpgpu_shmem_limited_broadcast                    0 # Limit shared memory to do one broadcast per cycle (default on)
+-gpgpu_shmem_warp_parts                    1 # Number of portions a warp is divided into for shared memory bank conflict check 
+-gpgpu_mem_unit_ports                    1 # The number of memory transactions allowed per core cycle
+-gpgpu_shmem_warp_parts                    1 # Number of portions a warp is divided into for shared memory bank conflict check 
+-gpgpu_warpdistro_shader                   -1 # Specify which shader core to collect the warp size distribution from
+-gpgpu_warp_issue_shader                    0 # Specify which shader core to collect the warp issue distribution from
+-gpgpu_local_mem_map                    1 # Mapping from local memory space address to simulated GPU physical address space (default = enabled)
+-gpgpu_num_reg_banks                    8 # Number of register banks (default = 8)
+-gpgpu_reg_bank_use_warp_id                    0 # Use warp ID in mapping registers to banks (default = off)
+-gpgpu_sub_core_model                    1 # Sub Core Volta/Pascal model (default = off)
+-gpgpu_enable_specialized_operand_collector                    0 # enable_specialized_operand_collector
+-gpgpu_operand_collector_num_units_sp                    4 # number of collector units (default = 4)
+-gpgpu_operand_collector_num_units_dp                    0 # number of collector units (default = 0)
+-gpgpu_operand_collector_num_units_sfu                    4 # number of collector units (default = 4)
+-gpgpu_operand_collector_num_units_int                    0 # number of collector units (default = 0)
+-gpgpu_operand_collector_num_units_tensor_core                    4 # number of collector units (default = 4)
+-gpgpu_operand_collector_num_units_mem                    2 # number of collector units (default = 2)
+-gpgpu_operand_collector_num_units_gen                    8 # number of collector units (default = 0)
+-gpgpu_operand_collector_num_in_ports_sp                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_in_ports_dp                    0 # number of collector unit in ports (default = 0)
+-gpgpu_operand_collector_num_in_ports_sfu                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_in_ports_int                    0 # number of collector unit in ports (default = 0)
+-gpgpu_operand_collector_num_in_ports_tensor_core                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_in_ports_mem                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_in_ports_gen                    8 # number of collector unit in ports (default = 0)
+-gpgpu_operand_collector_num_out_ports_sp                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_out_ports_dp                    0 # number of collector unit in ports (default = 0)
+-gpgpu_operand_collector_num_out_ports_sfu                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_out_ports_int                    0 # number of collector unit in ports (default = 0)
+-gpgpu_operand_collector_num_out_ports_tensor_core                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_out_ports_mem                    1 # number of collector unit in ports (default = 1)
+-gpgpu_operand_collector_num_out_ports_gen                    8 # number of collector unit in ports (default = 0)
+-gpgpu_coalesce_arch                   89 # Coalescing arch (GT200 = 13, Fermi = 20)
+-gpgpu_num_sched_per_core                    4 # Number of warp schedulers per core
+-gpgpu_max_insn_issue_per_warp                    1 # Max number of instructions that can be issued per warp in one cycle by scheduler (either 1 or 2)
+-gpgpu_dual_issue_diff_exec_units                    1 # should dual issue use two different execution unit resources (Default = 1)
+-gpgpu_simt_core_sim_order                    1 # Select the simulation order of cores in a cluster (0=Fix, 1=Round-Robin)
+-gpgpu_pipeline_widths 4,4,4,4,4,4,4,4,4,4,8,4,4 # Pipeline widths ID_OC_SP,ID_OC_DP,ID_OC_INT,ID_OC_SFU,ID_OC_MEM,OC_EX_SP,OC_EX_DP,OC_EX_INT,OC_EX_SFU,OC_EX_MEM,EX_WB,ID_OC_TENSOR_CORE,OC_EX_TENSOR_CORE
+-gpgpu_tensor_core_avail                    1 # Tensor Core Available (default=0)
+-gpgpu_num_sp_units                     4 # Number of SP units (default=1)
+-gpgpu_num_dp_units                     4 # Number of DP units (default=0)
+-gpgpu_num_int_units                    4 # Number of INT units (default=0)
+-gpgpu_num_sfu_units                    4 # Number of SF units (default=1)
+-gpgpu_num_tensor_core_units                    4 # Number of tensor_core units (default=1)
+-gpgpu_num_mem_units                    1 # Number if ldst units (default=1) WARNING: not hooked up to anything
+-gpgpu_scheduler                      lrr # Scheduler configuration: < lrr | gto | two_level_active > If two_level_active:<num_active_warps>:<inner_prioritization>:<outer_prioritization>For complete list of prioritization values see shader.h enum scheduler_prioritization_typeDefault: gto
+-gpgpu_concurrent_kernel_sm                    0 # Support concurrent kernels on a SM (default = disabled)
+-gpgpu_perfect_inst_const_cache                    1 # perfect inst and const cache mode, so all inst and const hits in the cache(default = disabled)
+-gpgpu_inst_fetch_throughput                    4 # the number of fetched intruction per warp each cycle
+-gpgpu_reg_file_port_throughput                    2 # the number ports of the register file
+-specialized_unit_1         1,4,4,4,4,BRA # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_2       1,4,200,4,4,TEX # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_3     1,4,32,4,4,TENSOR # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_4         1,4,4,4,4,UDP # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_5         0,4,4,4,4,BRA # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_6         0,4,4,4,4,BRA # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_7         0,4,4,4,4,BRA # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-specialized_unit_8         0,4,4,4,4,BRA # specialized unit config {<enabled>,<num_units>:<latency>:<initiation>,<ID_OC_SPEC>:<OC_EX_SPEC>,<NAME>}
+-gpgpu_opndcoll_model                    0 # Detailed operand collector model (0=DETAILED, 1=SIMPLE)
+-gpgpu_trywait_max_retries                    5 # Max TRYWAIT retry attempts before giving up (default: 5)
+-gpgpu_trywait_retry_cycles                  200 # Stall cycles between TRYWAIT retries (default: 200)
+-gpgpu_n_chiplet_partition                    1 # Number of chiplet partitions. Default: 2
+-gpgpu_chiplet_interleave                    0 # Chiplet TPC mapping: 0 = contiguous (first/second half), 1 = interleaved (even/odd TPC). Default: 0
+-chiplet_mem_stride                  8192 # Memory stride for chiplet partitioning. Default: 8192
+-gpgpu_perf_sim_memcpy                    1 # Fill the L2 cache on memcpy
+-gpgpu_simple_dram_model                    0 # simple_dram_model with fixed latency and BW
+-gpgpu_simple_dram_clock_multiplier                    1 # clock multiplier for simple dram model (default = 1)
+-gpgpu_dram_scheduler                    1 # 0 = fifo, 1 = FR-FCFS (defaul)
+-gpgpu_dram_partition_queues          64:64:64:64 # i2$:$2d:d2$:$2i
+-l2_ideal                               0 # Use a ideal L2 cache that always hit
+-gpgpu_cache:dl2     S:1024:128:16,L:B:m:L:X,A:192:4,32:0,32 # unified banked L2 data cache config  {<sector?>:<nsets>:<bsize>:<assoc>,<rep>:<wr>:<alloc>:<wr_alloc>:<set_index_fn>,<mshr>:<N>:<merge>,<mq>:<fifo_entry>,<data_port_width>
+-gpgpu_cache:dl2_texture_only                    0 # L2 cache used for texture only
+-gpgpu_n_mem                            8 # number of memory modules (e.g. memory controllers) in gpu
+-gpgpu_n_sub_partition_per_mchannel                    2 # number of memory subpartition in each memory module
+-chiplet_partition_stride                 8192 # stride for chiplet partition indexing
+-inter_chiplet_queue_size                  128 # max entries in inter-chiplet request/reply queues
+-inter_chiplet_queue_latency                  100 # latency (in cycles) for inter-chiplet queue
+-gpgpu_n_mem_per_ctrlr                    1 # number of memory chips per memory controller
+-gpgpu_memlatency_stat                   14 # track and display latency statistics 0x2 enables MC, 0x4 enables queue logs
+-gpgpu_frfcfs_dram_sched_queue_size                   64 # 0 = unlimited (default); # entries per chip
+-gpgpu_dram_return_queue_size                  192 # 0 = unlimited (default); # entries per chip
+-gpgpu_dram_buswidth                    2 # default = 4 bytes (8 bytes per cycle at DDR)
+-gpgpu_dram_burst_length                   16 # Burst length of each DRAM request (default = 4 data bus cycle)
+-dram_data_command_freq_ratio                    4 # Frequency ratio between DRAM data bus and command bus (default = 2 times, i.e. DDR)
+-gpgpu_dram_timing_opt nbk=16:CCD=4:RRD=12:RCD=24:RAS=55:RP=24:RC=78:CL=24:WL=8:CDLR=10:WR=24:nbkgrp=4:CCDL=6:RTPL=4 # DRAM timing parameters = {nbk:tCCD:tRRD:tRCD:tRAS:tRP:tRC:CL:WL:tCDLR:tWR:nbkgrp:tCCDL:tRTPL}
+-gpgpu_l2_rop_latency                  254 # ROP queue latency (default 85)
+-dram_latency                         550 # DRAM latency (default 30)
+-dram_dual_bus_interface                    0 # dual_bus_interface (default = 0) 
+-dram_bnk_indexing_policy                    0 # dram_bnk_indexing_policy (0 = normal indexing, 1 = Xoring with the higher bits) (Default = 0)
+-dram_bnkgrp_indexing_policy                    1 # dram_bnkgrp_indexing_policy (0 = take higher bits, 1 = take lower bits) (Default = 0)
+-dram_seperate_write_queue_enable                    0 # Seperate_Write_Queue_Enable
+-dram_write_queue_size             32:28:16 # Write_Queue_Size
+-dram_elimnate_rw_turnaround                    0 # elimnate_rw_turnaround i.e set tWTR and tRTW = 0
+-icnt_flit_size                        40 # icnt_flit_size
+-SST_mode                               0 # SST mode
+-gpgpu_lrc_enabled                      0 # Enable load request coalescer
+-gpgpu_lrc_max_entries                  256 # Maximum number of entries in the LRC queue
+-gpgpu_lrc_max_merged                   32 # Maximum number of requests that can be merged in a single entry
+-gpgpu_mem_addr_mapping dramid@8;00000000.00000000.00000000.00000000.0000RRRR.RRRRRRRR.RBBBCCCC.BCCSSSSS # mapping memory address to dram model {dramid@<start bit>;<memory address map>}
+-gpgpu_mem_addr_test                    0 # run sweep test to check address mapping for aliased address
+-gpgpu_mem_address_mask                    1 # 0 = old addressing mask, 1 = new addressing mask, 2 = new add. mask + flipped bank sel and chip sel bits
+-gpgpu_memory_partition_indexing                    2 # 0 = no indexing, 1 = bitwise xoring, 2 = IPoly, 4 = Random, 5 = custom indexing, 6 = IPoly-Modulo
+-accelwattch_xml_file accelwattch_sass_sim.xml # AccelWattch XML file
+-power_simulation_enabled                    0 # Turn on power simulator (1=On, 0=Off)
+-power_per_cycle_dump                    0 # Dump detailed power output each cycle
+-hw_perf_file_name            hw_perf.csv # Hardware Performance Statistics file
+-hw_perf_bench_name                       # Kernel Name in Hardware Performance Statistics file
+-power_simulation_mode                    0 # Switch performance counter input for power simulation (0=Sim, 1=HW, 2=HW-Sim Hybrid)
+-dvfs_enabled                           0 # Turn on DVFS for power model
+-aggregate_power_stats                    0 # Accumulate power across all kernels
+-accelwattch_hybrid_perfsim_L1_RH                    0 # Get L1 Read Hits for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L1_RM                    0 # Get L1 Read Misses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L1_WH                    0 # Get L1 Write Hits for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L1_WM                    0 # Get L1 Write Misses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L2_RH                    0 # Get L2 Read Hits for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L2_RM                    0 # Get L2 Read Misses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L2_WH                    0 # Get L2 Write Hits for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_L2_WM                    0 # Get L2 Write Misses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_CC_ACC                    0 # Get Constant Cache Acesses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_SHARED_ACC                    0 # Get Shared Memory Acesses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_DRAM_RD                    0 # Get DRAM Reads for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_DRAM_WR                    0 # Get DRAM Writes for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_NOC                    0 # Get Interconnect Acesses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_PIPE_DUTY                    0 # Get Pipeline Duty Cycle Acesses for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_NUM_SM_IDLE                    0 # Get Number of Idle SMs for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_CYCLES                    0 # Get Executed Cycles for Accelwattch-Hybrid from Accel-Sim
+-accelwattch_hybrid_perfsim_VOLTAGE                    0 # Get Chip Voltage for Accelwattch-Hybrid from Accel-Sim
+-power_trace_enabled                    0 # produce a file for the power trace (1=On, 0=Off)
+-power_trace_zlevel                     6 # Compression level of the power trace output log (0=no comp, 9=highest)
+-steady_power_levels_enabled                    0 # produce a file for the steady power levels (1=On, 0=Off)
+-steady_state_definition                  8:4 # allowed deviation:number of samples
+-gpgpu_max_cycle                        0 # terminates gpu simulation early (0 = no limit)
+-gpgpu_max_insn                         0 # terminates gpu simulation early (0 = no limit)
+-gpgpu_max_cta                          0 # terminates gpu simulation early (0 = no limit)
+-gpgpu_max_completed_cta                    0 # terminates gpu simulation early (0 = no limit)
+-gpgpu_runtime_stat                   500 # display runtime statistics such as dram utilization {<freq>:<flag>}
+-liveness_message_freq                    1 # Minimum number of seconds between simulation liveness messages (0 = always print)
+-gpgpu_compute_capability_major                    8 # Major compute capability version number
+-gpgpu_compute_capability_minor                    9 # Minor compute capability version number
+-gpgpu_flush_l1_cache                    1 # Flush L1 cache at the end of each kernel call
+-gpgpu_flush_l2_cache                    0 # Flush L2 cache at the end of each kernel call
+-gpgpu_deadlock_detect                    0 # Stop the simulation at deadlock (1=on (default), 0=off)
+-gpgpu_ptx_instruction_classification                    0 # if enabled will classify ptx instruction types per kernel (Max 255 kernels now)
+-gpgpu_ptx_sim_mode                     0 # Select between Performance (default) or Functional simulation (1)
+-gpgpu_clock_domains 1283:1283:1092:4000.5 # Clock Domain Frequencies in MhZ {<Core Clock>:<ICNT Clock>:<L2 Clock>:<DRAM Clock>}
+-gpgpu_max_concurrent_kernel                  128 # maximum kernels that can run concurrently on GPU, set this value according to max resident grids for your compute capability
+-gpgpu_cflog_interval                    0 # Interval between each snapshot in control flow logger
+-visualizer_enabled                     0 # Turn on visualizer output (1=On, 0=Off)
+-visualizer_outputfile                 NULL # Specifies the output log file for visualizer
+-visualizer_zlevel                      6 # Compression level of the visualizer output log (0=no comp, 9=highest)
+-gpgpu_stack_size_limit                 1024 # GPU thread stack size
+-gpgpu_heap_size_limit              8388608 # GPU malloc heap size 
+-gpgpu_runtime_sync_depth_limit                    2 # GPU device runtime synchronize depth
+-gpgpu_runtime_pending_launch_count_limit                 2048 # GPU device runtime pending launch count
+-trace_enabled                          0 # Turn on traces
+-trace_components                    none # comma seperated list of traces to enable. Complete list found in trace_streams.tup. Default none
+-trace_sampling_core                    0 # The core which is printed using CORE_DPRINTF. Default 0
+-trace_sampling_memory_partition                   -1 # The memory partition which is printed using MEMPART_DPRINTF. Default -1 (i.e. all)
+-enable_ptx_file_line_stats                    1 # Turn on PTX source line statistic profiling. (1 = On)
+-ptx_line_stats_filename gpgpu_inst_stats.txt # Output file for PTX source line statistics.
+-gpgpu_kernel_launch_latency                    0 # Kernel launch latency in cycles. Default: 0
+-gpgpu_cdp_enabled                      0 # Turn on CDP
+-gpgpu_TB_launch_latency                    0 # thread block launch latency in cycles. Default: 0
+-trace               /home/strix28/gpusim-work/ubench/traces/mem_lat/traces/kernelslist.g # traces kernel filetraces kernel file directory
+-trace_opcode_latency_initiation_int                  4,2 # Opcode latencies and initiation for integers in trace driven mode <latency,initiation>
+-trace_opcode_latency_initiation_sp                  4,1 # Opcode latencies and initiation for sp in trace driven mode <latency,initiation>
+-trace_opcode_latency_initiation_dp                54,64 # Opcode latencies and initiation for dp in trace driven mode <latency,initiation>
+-trace_opcode_latency_initiation_sfu                 23,8 # Opcode latencies and initiation for sfu in trace driven mode <latency,initiation>
+-trace_opcode_latency_initiation_tensor                32,32 # Opcode latencies and initiation for tensor in trace driven mode <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_1                  4,4 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_2                200,4 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_3                32,32 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_4                  4,1 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_5                  4,4 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_6                  4,4 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_7                  4,4 # specialized unit config <latency,initiation>
+-trace_opcode_latency_initiation_spec_op_8                  4,4 # specialized unit config <latency,initiation>
+DRAM Timing Options:
+nbk                                    16 # number of banks
+CCD                                     4 # column to column delay
+RRD                                    12 # minimal delay between activation of rows in different banks
+RCD                                    24 # row to column delay
+RAS                                    55 # time needed to activate row
+RP                                     24 # time needed to precharge (deactivate) row
+RC                                     78 # row cycle time
+CDLR                                   10 # switching from write to read (changes tWTR)
+WR                                     24 # last data-in to row precharge
+CL                                     24 # CAS latency
+WL                                      8 # Write latency
+nbkgrp                                  4 # number of bank groups
+CCDL                                    6 # column to column delay between accesses to different bank groups
+RTPL                                    4 # read to precharge delay between accesses to different bank groups
+Total number of memory sub partition = 16
+addr_dec_mask[CHIP]  = 0000000000000700 	high:11 low:8
+addr_dec_mask[BK]    = 0000000000038080 	high:18 low:7
+addr_dec_mask[ROW]   = 000000007ffc0000 	high:31 low:18
+addr_dec_mask[COL]   = 000000000000787f 	high:15 low:0
+addr_dec_mask[BURST] = 000000000000001f 	high:5 low:0
+sub_partition_id_mask = 0000000000000080
+GPGPU-Sim uArch: clock freqs: 1283000000.000000:1283000000.000000:1092000000.000000:4000500000.000000
+GPGPU-Sim uArch: clock periods: 0.00000000077942322681:0.00000000077942322681:0.00000000091575091575:0.00000000024996875391
+*** Initializing Memory Statistics ***
+GPGPU-Sim uArch: performance model initialization complete.
+Processing kernel /home/strix28/gpusim-work/ubench/traces/mem_lat/traces/kernel-1-ctx_0x5caadcb07da0.tracez
+-kernel name = _Z7mem_latPjS_PmS0_j
+-kernel id = 1
+-grid dim = (1,1,1)
+-block dim = (32,1,1)
+-shmem = 0
+-nregs = 22
+-binary version = 89
+-cuda stream id = 0
+-shmem base_addr = 0x0000755945000000
+-local mem base_addr = 0x0000755943000000
+-nvbit version = 1.8
+-accelsim tracer version = 6
+-enable lineinfo = 0
+Header info loaded for kernel command : /home/strix28/gpusim-work/ubench/traces/mem_lat/traces/kernel-1-ctx_0x5caadcb07da0.tracez
+launching kernel name: _Z7mem_latPjS_PmS0_j uid: 1 cuda_stream_id: 0
+GPGPU-Sim uArch: Shader 0 bind to kernel 1 '_Z7mem_latPjS_PmS0_j'
+GPGPU-Sim uArch: CTA/core = 24, limited by: cta_limit
+GPGPU-Sim: Reconfigure L1 cache to 128KB
+thread block = 0,0,0
+Destroy streams for kernel 1: size 0
+kernel_name = _Z7mem_latPjS_PmS0_j 
+kernel_launch_uid = 1 
+kernel_stream_id = 0
+gpu_sim_cycle = 11785288
+gpu_sim_insn = 58761860
+gpu_ipc =       4.9860
+gpu_tot_sim_cycle = 11785288
+gpu_tot_sim_insn = 58761860
+gpu_tot_ipc =       4.9860
+gpu_tot_issued_cta = 1
+gpu_occupancy = 2.0833% 
+gpu_tot_occupancy = 2.0833% 
+max_total_param_size = 0
+gpu_stall_dramfull = 0
+gpu_stall_icnt2sh    = 0
+partiton_level_parallism =       0.1786
+partiton_level_parallism_total  =       0.1786
+partiton_level_parallism_util =       1.0801
+partiton_level_parallism_util_total  =       1.0801
+L2_BW  =       7.3343 GB/Sec
+L2_BW_total  =       7.3343 GB/Sec
+gpu_total_sim_rate=202627
+
+========= Core cache stats =========
+L1I_cache:
+	L1I_total_cache_accesses = 0
+	L1I_total_cache_misses = 0
+	L1I_total_cache_pending_hits = 0
+	L1I_total_cache_reservation_fails = 0
+L1D_cache:
+	L1D_cache_core[0]: Access = 2105347, Miss = 2105347, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[1]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[2]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[3]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[4]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[5]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[6]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[7]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[8]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[9]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[10]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[11]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[12]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[13]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[14]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[15]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[16]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[17]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[18]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[19]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[20]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[21]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[22]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[23]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[24]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[25]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[26]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[27]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[28]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[29]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[30]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[31]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[32]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[33]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[34]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[35]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_total_cache_accesses = 2105347
+	L1D_total_cache_misses = 2105347
+	L1D_total_cache_miss_rate = 1.0000
+	L1D_total_cache_pending_hits = 0
+	L1D_total_cache_reservation_fails = 0
+	L1D_cache_data_port_util = 0.000
+	L1D_cache_fill_port_util = 0.001
+L1C_cache:
+	L1C_total_cache_accesses = 0
+	L1C_total_cache_misses = 0
+	L1C_total_cache_pending_hits = 0
+	L1C_total_cache_reservation_fails = 0
+L1T_cache:
+	L1T_total_cache_accesses = 0
+	L1T_total_cache_misses = 0
+	L1T_total_cache_pending_hits = 0
+	L1T_total_cache_reservation_fails = 0
+
+Total_core_cache_stats:
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][MISS] = 2048
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][SECTOR_MISS] = 6144
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][MISS] = 524291
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][SECTOR_MISS] = 1572864
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][WRITE_ALLOCATED] = 2097155
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][TOTAL_ACCESS] = 8192
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][TOTAL_ACCESS] = 2097155
+
+Total_core_cache_fail_stats:
+ctas_completed 1, Shader 0 warp_id issue ditsribution:
+warp_id:
+0, 
+distro:
+1845335, 
+gpgpu_n_tot_thrd_icount = 59050720
+gpgpu_n_tot_w_icount = 1845335
+gpgpu_n_stall_shd_mem = 262144
+gpgpu_n_mem_read_local = 0
+gpgpu_n_mem_write_local = 0
+gpgpu_n_mem_read_global = 8192
+gpgpu_n_mem_write_global = 2097155
+gpgpu_n_mem_texture = 0
+gpgpu_n_mem_const = 0
+gpgpu_n_load_insn  = 32768
+gpgpu_n_store_insn = 8388620
+gpgpu_n_shmem_insn = 0
+gpgpu_n_sstarr_insn = 0
+gpgpu_n_tex_insn = 0
+gpgpu_n_const_mem_insn = 0
+gpgpu_n_param_mem_insn = 0
+gpgpu_n_shmem_bkconflict = 0
+gpgpu_n_l1cache_bkconflict = 0
+gpgpu_n_intrawarp_mshr_merge = 0
+gpgpu_n_cmem_portconflict = 0
+gpgpu_stall_shd_mem[c_mem][resource_stall] = 0
+gpgpu_stall_shd_mem[s_mem][bk_conf] = 0
+gpgpu_stall_shd_mem[gl_mem][resource_stall] = 0
+gpgpu_stall_shd_mem[gl_mem][coal_stall] = 262144
+gpgpu_stall_shd_mem[gl_mem][data_port_stall] = 0
+gpu_reg_bank_conflict_stalls = 0
+Warp Occupancy Distribution:
+Stall:15	W0_Idle:35356160	W0_Scoreboard:9939653	W1:0	W2:0	W3:0	W4:10298	W5:0	W6:0	W7:0	W8:0	W9:0	W10:0	W11:0	W12:0	W13:0	W14:0	W15:0	W16:0	W17:0	W18:0	W19:0	W20:0	W21:0	W22:0	W23:0	W24:0	W25:0	W26:0	W27:0	W28:9	W29:0	W30:0	W31:0	W32:1835013
+single_issue_nums: WS0:1845335	WS1:0	WS2:0	WS3:0	
+dual_issue_nums: WS0:0	WS1:0	WS2:0	WS3:0	
+traffic_breakdown_coretomem[GLOBAL_ACC_R] = 65536 {8:8192,}
+traffic_breakdown_coretomem[GLOBAL_ACC_W] = 83886200 {40:2097155,}
+traffic_breakdown_memtocore[GLOBAL_ACC_R] = 327680 {40:8192,}
+traffic_breakdown_memtocore[GLOBAL_ACC_W] = 16777240 {8:2097155,}
+maxmflatency = 874 
+max_icnt2mem_latency = 44 
+maxmrqlatency = 0 
+max_icnt2sh_latency = 6 
+averagemflatency = 302 
+avg_icnt2mem_latency = 40 
+avg_mrq_latency = 0 
+avg_icnt2sh_latency = 2 
+mrq_lat_table:272386 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+dq_lat_table:0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+mf_lat_table:0 	0 	0 	0 	0 	0 	0 	0 	2097155 	8192 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+icnt2mem_lat_table:0 	0 	0 	0 	0 	2105347 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+icnt2sh_lat_table:0 	1927014 	178333 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+mf_lat_pw_table:0 	0 	0 	0 	0 	0 	0 	0 	9439 	8191 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+maximum concurrent accesses to same row:
+dram[0]:        64        64        64        64        16        16        16        16        64        64        64        64        16        16        16        16 
+dram[1]:        64        64        64        64        16        16        16        16        64        64        64        64        16        16        16        16 
+dram[2]:        64        64        64        64        16        16        16        16        64        64        64        64        16        16        16        16 
+dram[3]:        64        64        64        64        16        16        16        16        64        64        64        64        16        16        16        16 
+dram[4]:        64        64        64        64        16        16        16        64        64        64        64        64        16        16        16        16 
+dram[5]:        64        64        64        64        16        16        16        16        64        64        64        64        16        16        16        16 
+dram[6]:        64        64        64        64        16        16        16        64        64        64        64        64        16        16        16        16 
+dram[7]:        64        64        64        64        16        16        16        16        64        64        64        64        16        16        16        16 
+maximum service time to same row:
+dram[0]:   2670638   2670636   2364807   2364804   2362630   2362625   2670636   2670634   3588480   3591938   4439507   4442966   4432542   4436002   3586302   3589763 
+dram[1]:   2656771   2656771   2364827   2364821   2362611   2362608   2656769   2656769   3581565   3585028   4446417   4449880   4439489   4442950   3579353   3582813 
+dram[2]:   2698399   2698363   2364844   2364840   2362594   2362590   2698397   2698361   3574653   3578115   4425681   4429144   4418645   4422106   3572404   3575866 
+dram[3]:   2684499   2684499   2364861   2364858   2362576   2362571   2684496   2684497   3567740   3571200   4432594   4436055   4425592   4429055   3565454   3568916 
+dram[4]:   2615179   2615177   2364880   2364875   2362557   2362554   2615177   4405221   3560829   3564289   4467151   4470611   4460331   4463789   3558509   3561967 
+dram[5]:   2601315   2601314   2364898   2364894   2362540   2362536   2601313   2601312   3553912   3557372   4474061   4477523   4467275   4470739   3551556   3555015 
+dram[6]:   2642909   2642909   2364915   2364912   2362523   2362517   2642906   4391356   3547004   3550463   4453330   4456791   4446436   4449899   3544610   3548071 
+dram[7]:   2629043   2629043   2364934   2364929   2362503   2362499   2629041   2629041   3540093   3543553   4460240   4463700   4453383   4456843   3537665   3541123 
+average row accesses per activate:
+dram[0]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[1]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[2]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[3]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[4]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.251909 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[5]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[6]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.251909 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[7]: 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+average row locality = 272386/16642 = 16.367384
+number of total memory accesses made:
+dram[0]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[1]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[2]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[3]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[4]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[5]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[6]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[7]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+total accesses: 0
+min_bank_accesses = 0!
+min_chip_accesses = 0!
+number of total read accesses:
+dram[0]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[1]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[2]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[3]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[4]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[5]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[6]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[7]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+total dram reads = 8192
+bank skew: 64/64 = 1.00
+chip skew: 1024/1024 = 1.00
+number of total write accesses:
+dram[0]:      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[1]:      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[2]:      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[3]:      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[4]:      8256      8256      8256      8256      8256      8256      8256      8260      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[5]:      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[6]:      8256      8256      8256      8256      8256      8256      8256      8260      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[7]:      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256      8256 
+total dram writes = 1056776
+bank skew: 8260/8256 = 1.00
+chip skew: 132100/132096 = 1.00
+average mf latency per bank:
+dram[0]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[1]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[2]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[3]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[4]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[5]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[6]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+dram[7]:        601       595       601       595       601       595       601       595       601       595       601       595       601       595       601       595
+maximum mf latency per bank:
+dram[0]:        872       873       874       872       872       872       871       871       872       871       872       871       871       871       872       872
+dram[1]:        871       871       872       871       872       872       872       872       872       872       872       871       872       872       872       871
+dram[2]:        873       873       872       872       872       873       871       872       872       871       872       871       872       871       872       871
+dram[3]:        871       871       871       871       871       872       874       872       872       874       872       872       872       874       872       872
+dram[4]:        872       871       871       872       872       871       873       871       872       871       873       871       871       871       871       874
+dram[5]:        872       874       873       871       872       874       871       872       871       872       872       871       872       872       871       871
+dram[6]:        872       871       872       871       872       871       871       871       872       873       872       872       872       871       872       872
+dram[7]:        872       872       873       872       872       872       871       872       872       871       871       874       871       872       871       871
+LRC stats:
+LRC_subpartition_num_lrc_to_l2_sectors.sum = 0
+LRC_subpartition_num_icnt_to_lrc_sectors.sum = 0
+Number of LRC to L2 sectors: 0
+Number of ICNT to LRC sectors: 0
+Number of LRC to L2 bytes: 0
+Number of ICNT to LRC bytes: 0
+LRC compression ratio: 0.0
+LRC_subpartition_l2_stall_due_to_lrc_full.sum = 0
+Inter-chiplet stats:
+interchip_read_requests = 0
+interchip_write_requests = 0
+Total inter-chiplet requests: 0
+Memory Partition 0: 
+Cache L2_bank_000:
+MSHR contents
+
+Cache L2_bank_001:
+MSHR contents
+
+In Dram Latency Queue (total = 1): 
+Ready @ 11785835 -   mf: uid=3293390, sid00:w4294967295, part=0, addr=0x50481b580, store, size=128, L2_WRBK  status = IN_PARTITION_DRAM_LATENCY_QUEUE (11785285), 
+DRAM[0]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610255 n_act=2080 n_pre=2064 n_ref_event=0 n_req=34048 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132096 bw_util=0.01449
+n_activity=1021480 dram_eff=0.5213
+bk0: 64a 36696842i bk1: 64a 36697825i bk2: 64a 36696834i bk3: 64a 36697827i bk4: 64a 36696818i bk5: 64a 36697748i bk6: 64a 36696879i bk7: 64a 36697823i bk8: 64a 36696856i bk9: 64a 36697820i bk10: 64a 36696853i bk11: 64a 36697804i bk12: 64a 36696851i bk13: 64a 36697814i bk14: 64a 36696820i bk15: 64a 36697781i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938910
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937500
+Bank_Level_Parallism = 1.312862
+Bank_Level_Parallism_Col = 1.281121
+Bank_Level_Parallism_Ready = 1.032004
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281121 
+
+BW Util details:
+bwutil = 0.014490 
+total_CMD = 36747499 
+util_bw = 532480 
+Wasted_Col = 132006 
+Wasted_Row = 24768 
+Idle = 36058245 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21832 
+WTRc_limit = 0 
+RTWc_limit = 4483 
+CCDLc_limit = 111696 
+rwq = 0 
+CCDLc_limit_alone = 111696 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4483 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610255 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132096 
+n_act = 2080 
+n_pre = 2064 
+n_ref = 0 
+n_req = 34048 
+total_req = 133120 
+
+Dual Bus Interface Util: 
+issued_total_row = 4144 
+issued_total_col = 133120 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000001 
+issued_two_Eff = 0.000146 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 1: 
+Cache L2_bank_002:
+MSHR contents
+
+Cache L2_bank_003:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[1]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610253 n_act=2080 n_pre=2064 n_ref_event=0 n_req=34048 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132096 bw_util=0.01449
+n_activity=1021423 dram_eff=0.5213
+bk0: 64a 36696792i bk1: 64a 36697728i bk2: 64a 36696858i bk3: 64a 36697837i bk4: 64a 36696807i bk5: 64a 36697849i bk6: 64a 36696846i bk7: 64a 36697850i bk8: 64a 36696801i bk9: 64a 36697811i bk10: 64a 36696841i bk11: 64a 36697806i bk12: 64a 36696832i bk13: 64a 36697827i bk14: 64a 36696798i bk15: 64a 36697825i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938910
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937500
+Bank_Level_Parallism = 1.313054
+Bank_Level_Parallism_Col = 1.281315
+Bank_Level_Parallism_Ready = 1.032093
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281315 
+
+BW Util details:
+bwutil = 0.014490 
+total_CMD = 36747499 
+util_bw = 532480 
+Wasted_Col = 131976 
+Wasted_Row = 24768 
+Idle = 36058275 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21845 
+WTRc_limit = 0 
+RTWc_limit = 4495 
+CCDLc_limit = 111652 
+rwq = 0 
+CCDLc_limit_alone = 111652 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4495 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610253 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132096 
+n_act = 2080 
+n_pre = 2064 
+n_ref = 0 
+n_req = 34048 
+total_req = 133120 
+
+Dual Bus Interface Util: 
+issued_total_row = 4144 
+issued_total_col = 133120 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000131 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 2: 
+Cache L2_bank_004:
+MSHR contents
+
+Cache L2_bank_005:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[2]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610259 n_act=2080 n_pre=2064 n_ref_event=0 n_req=34048 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132096 bw_util=0.01449
+n_activity=1021461 dram_eff=0.5213
+bk0: 64a 36696831i bk1: 64a 36697770i bk2: 64a 36696906i bk3: 64a 36697822i bk4: 64a 36696833i bk5: 64a 36697801i bk6: 64a 36696852i bk7: 64a 36697852i bk8: 64a 36696853i bk9: 64a 36697815i bk10: 64a 36696850i bk11: 64a 36697766i bk12: 64a 36696853i bk13: 64a 36697819i bk14: 64a 36696866i bk15: 64a 36697759i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938910
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937500
+Bank_Level_Parallism = 1.312727
+Bank_Level_Parallism_Col = 1.281077
+Bank_Level_Parallism_Ready = 1.032059
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281077 
+
+BW Util details:
+bwutil = 0.014490 
+total_CMD = 36747499 
+util_bw = 532480 
+Wasted_Col = 132031 
+Wasted_Row = 24768 
+Idle = 36058220 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21837 
+WTRc_limit = 0 
+RTWc_limit = 4496 
+CCDLc_limit = 111688 
+rwq = 0 
+CCDLc_limit_alone = 111688 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4496 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610259 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132096 
+n_act = 2080 
+n_pre = 2064 
+n_ref = 0 
+n_req = 34048 
+total_req = 133120 
+
+Dual Bus Interface Util: 
+issued_total_row = 4144 
+issued_total_col = 133120 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000001 
+issued_two_Eff = 0.000175 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 3: 
+Cache L2_bank_006:
+MSHR contents
+
+Cache L2_bank_007:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[3]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610253 n_act=2080 n_pre=2064 n_ref_event=0 n_req=34048 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132096 bw_util=0.01449
+n_activity=1021417 dram_eff=0.5213
+bk0: 64a 36696803i bk1: 64a 36697868i bk2: 64a 36696873i bk3: 64a 36697814i bk4: 64a 36696790i bk5: 64a 36697790i bk6: 64a 36696858i bk7: 64a 36697848i bk8: 64a 36696821i bk9: 64a 36697777i bk10: 64a 36696794i bk11: 64a 36697863i bk12: 64a 36696825i bk13: 64a 36697852i bk14: 64a 36696844i bk15: 64a 36697753i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938910
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937500
+Bank_Level_Parallism = 1.312971
+Bank_Level_Parallism_Col = 1.281403
+Bank_Level_Parallism_Ready = 1.031880
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281336 
+
+BW Util details:
+bwutil = 0.014490 
+total_CMD = 36747499 
+util_bw = 532480 
+Wasted_Col = 131974 
+Wasted_Row = 24768 
+Idle = 36058277 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21834 
+WTRc_limit = 0 
+RTWc_limit = 4499 
+CCDLc_limit = 111634 
+rwq = 0 
+CCDLc_limit_alone = 111634 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4499 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610253 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132096 
+n_act = 2080 
+n_pre = 2064 
+n_ref = 0 
+n_req = 34048 
+total_req = 133120 
+
+Dual Bus Interface Util: 
+issued_total_row = 4144 
+issued_total_col = 133120 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000131 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 4: 
+Cache L2_bank_008:
+MSHR contents
+
+Cache L2_bank_009:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[4]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610249 n_act=2081 n_pre=2065 n_ref_event=0 n_req=34049 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132100 bw_util=0.01449
+n_activity=1021611 dram_eff=0.5212
+bk0: 64a 36696843i bk1: 64a 36697859i bk2: 64a 36696786i bk3: 64a 36697740i bk4: 64a 36696871i bk5: 64a 36697849i bk6: 64a 36696805i bk7: 64a 36697764i bk8: 64a 36696817i bk9: 64a 36697859i bk10: 64a 36696818i bk11: 64a 36697809i bk12: 64a 36696822i bk13: 64a 36697830i bk14: 64a 36696870i bk15: 64a 36697804i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938882
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937472
+Bank_Level_Parallism = 1.312685
+Bank_Level_Parallism_Col = 1.280973
+Bank_Level_Parallism_Ready = 1.032010
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.280973 
+
+BW Util details:
+bwutil = 0.014491 
+total_CMD = 36747499 
+util_bw = 532496 
+Wasted_Col = 132090 
+Wasted_Row = 24792 
+Idle = 36058121 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21864 
+WTRc_limit = 0 
+RTWc_limit = 4498 
+CCDLc_limit = 111748 
+rwq = 0 
+CCDLc_limit_alone = 111748 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4498 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610249 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132100 
+n_act = 2081 
+n_pre = 2065 
+n_ref = 0 
+n_req = 34049 
+total_req = 133124 
+
+Dual Bus Interface Util: 
+issued_total_row = 4146 
+issued_total_col = 133124 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000001 
+issued_two_Eff = 0.000146 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 5: 
+Cache L2_bank_010:
+MSHR contents
+
+Cache L2_bank_011:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[5]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610258 n_act=2080 n_pre=2064 n_ref_event=0 n_req=34048 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132096 bw_util=0.01449
+n_activity=1021427 dram_eff=0.5213
+bk0: 64a 36696845i bk1: 64a 36697846i bk2: 64a 36696831i bk3: 64a 36697829i bk4: 64a 36696875i bk5: 64a 36697796i bk6: 64a 36696797i bk7: 64a 36697700i bk8: 64a 36696868i bk9: 64a 36697813i bk10: 64a 36696847i bk11: 64a 36697853i bk12: 64a 36696838i bk13: 64a 36697787i bk14: 64a 36696859i bk15: 64a 36697801i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938910
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937500
+Bank_Level_Parallism = 1.312919
+Bank_Level_Parallism_Col = 1.281170
+Bank_Level_Parallism_Ready = 1.031988
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281170 
+
+BW Util details:
+bwutil = 0.014490 
+total_CMD = 36747499 
+util_bw = 532480 
+Wasted_Col = 131987 
+Wasted_Row = 24768 
+Idle = 36058264 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21853 
+WTRc_limit = 0 
+RTWc_limit = 4483 
+CCDLc_limit = 111672 
+rwq = 0 
+CCDLc_limit_alone = 111672 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4483 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610258 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132096 
+n_act = 2080 
+n_pre = 2064 
+n_ref = 0 
+n_req = 34048 
+total_req = 133120 
+
+Dual Bus Interface Util: 
+issued_total_row = 4144 
+issued_total_col = 133120 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000001 
+issued_two_Eff = 0.000168 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 6: 
+Cache L2_bank_012:
+MSHR contents
+
+Cache L2_bank_013:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[6]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610249 n_act=2081 n_pre=2065 n_ref_event=0 n_req=34049 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132100 bw_util=0.01449
+n_activity=1021505 dram_eff=0.5213
+bk0: 64a 36696861i bk1: 64a 36697860i bk2: 64a 36696786i bk3: 64a 36697784i bk4: 64a 36696855i bk5: 64a 36697853i bk6: 64a 36696820i bk7: 64a 36697668i bk8: 64a 36696818i bk9: 64a 36697860i bk10: 64a 36696807i bk11: 64a 36697780i bk12: 64a 36696850i bk13: 64a 36697780i bk14: 64a 36696812i bk15: 64a 36697839i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938882
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937472
+Bank_Level_Parallism = 1.313040
+Bank_Level_Parallism_Col = 1.281422
+Bank_Level_Parallism_Ready = 1.032256
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281422 
+
+BW Util details:
+bwutil = 0.014491 
+total_CMD = 36747499 
+util_bw = 532496 
+Wasted_Col = 131996 
+Wasted_Row = 24792 
+Idle = 36058215 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21869 
+WTRc_limit = 0 
+RTWc_limit = 4496 
+CCDLc_limit = 111648 
+rwq = 0 
+CCDLc_limit_alone = 111648 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4496 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610249 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132100 
+n_act = 2081 
+n_pre = 2065 
+n_ref = 0 
+n_req = 34049 
+total_req = 133124 
+
+Dual Bus Interface Util: 
+issued_total_row = 4146 
+issued_total_col = 133124 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000001 
+issued_two_Eff = 0.000146 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 7: 
+Cache L2_bank_014:
+MSHR contents
+
+Cache L2_bank_015:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[7]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=36747499 n_nop=36610253 n_act=2080 n_pre=2064 n_ref_event=0 n_req=34048 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132096 bw_util=0.01449
+n_activity=1021454 dram_eff=0.5213
+bk0: 64a 36696882i bk1: 64a 36697772i bk2: 64a 36696791i bk3: 64a 36697761i bk4: 64a 36696854i bk5: 64a 36697894i bk6: 64a 36696836i bk7: 64a 36697837i bk8: 64a 36696848i bk9: 64a 36697769i bk10: 64a 36696847i bk11: 64a 36697737i bk12: 64a 36696862i bk13: 64a 36697828i bk14: 64a 36696838i bk15: 64a 36697856i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938910
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937500
+Bank_Level_Parallism = 1.312827
+Bank_Level_Parallism_Col = 1.281145
+Bank_Level_Parallism_Ready = 1.031851
+write_to_read_ratio_blp_rw_average = 0.997878
+GrpLevelPara = 1.281145 
+
+BW Util details:
+bwutil = 0.014490 
+total_CMD = 36747499 
+util_bw = 532480 
+Wasted_Col = 132009 
+Wasted_Row = 24768 
+Idle = 36058242 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21841 
+WTRc_limit = 0 
+RTWc_limit = 4494 
+CCDLc_limit = 111676 
+rwq = 0 
+CCDLc_limit_alone = 111676 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4494 
+
+Commands details: 
+total_CMD = 36747499 
+n_nop = 36610253 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132096 
+n_act = 2080 
+n_pre = 2064 
+n_ref = 0 
+n_req = 34048 
+total_req = 133120 
+
+Dual Bus Interface Util: 
+issued_total_row = 4144 
+issued_total_col = 133120 
+Row_Bus_Util =  0.000113 
+CoL_Bus_Util = 0.003623 
+Either_Row_CoL_Bus_Util = 0.003735 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000131 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+
+========= L2 cache stats =========
+L2_cache_bank[0]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[1]: Access = 131585, Miss = 131585, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[2]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[3]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[4]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[5]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[6]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[7]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[8]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[9]: Access = 131585, Miss = 131585, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[10]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[11]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[12]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[13]: Access = 131585, Miss = 131585, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[14]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[15]: Access = 131584, Miss = 131584, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+L2_total_cache_accesses = 2105347
+L2_total_cache_misses = 2105347
+L2_total_cache_miss_rate = 1.0000
+L2_total_cache_pending_hits = 0
+L2_total_cache_reservation_fails = 0
+L2_total_cache_breakdown:
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][MISS] = 2048
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][SECTOR_MISS] = 6144
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][HIT] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][MISS] = 524291
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][SECTOR_MISS] = 1572864
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][WRITE_ALLOCATED] = 2097155
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][HIT] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][MISS] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][HIT] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][MISS] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][HIT] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][MISS] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][HIT] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][MISS] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][TOTAL_ACCESS] = 8192
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][TOTAL_ACCESS] = 2097155
+L2_total_cache_reservation_fail_breakdown:
+L2_cache_data_port_util = 0.007
+L2_cache_fill_port_util = 0.000
+
+icnt_total_pkts_mem_to_simt=2105347
+icnt_total_pkts_simt_to_mem=2105347
+LD_mem_lat_dist  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ST_mem_lat_dist  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+----------------------------Interconnect-DETAILS--------------------------------
+Req_Network_injected_packets_num = 2105347
+Req_Network_cycles = 11785288
+Req_Network_injected_packets_per_cycle =       0.1786 
+Req_Network_conflicts_per_cycle =       0.0000
+Req_Network_conflicts_per_cycle_util =       0.0000
+Req_Bank_Level_Parallism =       1.0000
+Req_Network_in_buffer_full_per_cycle =       0.0000
+Req_Network_in_buffer_avg_util =       0.0000
+Req_Network_out_buffer_full_per_cycle =       0.0000
+Req_Network_out_buffer_avg_util =       0.0153
+
+Reply_Network_injected_packets_num = 2105347
+Reply_Network_cycles = 11785288
+Reply_Network_injected_packets_per_cycle =        0.1786
+Reply_Network_conflicts_per_cycle =        0.0309
+Reply_Network_conflicts_per_cycle_util =       0.1728
+Reply_Bank_Level_Parallism =       1.0000
+Reply_Network_in_buffer_full_per_cycle =       0.0000
+Reply_Network_in_buffer_avg_util =       0.0035
+Reply_Network_out_buffer_full_per_cycle =       0.0000
+Reply_Network_out_buffer_avg_util =       0.0050
+----------------------------END-of-Interconnect-DETAILS-------------------------
+
+
+gpgpu_simulation_time = 0 days, 0 hrs, 4 min, 50 sec (290 sec)
+gpgpu_simulation_rate = 202627 (inst/sec)
+gpgpu_simulation_rate = 40638 (cycle/sec)
+gpgpu_silicon_slowdown = 31571x
+Processing kernel /home/strix28/gpusim-work/ubench/traces/mem_lat/traces/kernel-2-ctx_0x5caadcb07da0.tracez
+-kernel name = _Z10l2_hit_latPjS_PmS0_
+-kernel id = 2
+-grid dim = (1,1,1)
+-block dim = (1,1,1)
+-shmem = 0
+-nregs = 32
+-binary version = 89
+-cuda stream id = 0
+-shmem base_addr = 0x0000755945000000
+-local mem base_addr = 0x0000755943000000
+-nvbit version = 1.8
+-accelsim tracer version = 6
+-enable lineinfo = 0
+Header info loaded for kernel command : /home/strix28/gpusim-work/ubench/traces/mem_lat/traces/kernel-2-ctx_0x5caadcb07da0.tracez
+launching kernel name: _Z10l2_hit_latPjS_PmS0_ uid: 2 cuda_stream_id: 0
+GPGPU-Sim uArch: Shader 1 bind to kernel 2 '_Z10l2_hit_latPjS_PmS0_'
+GPGPU-Sim: Reconfigure L1 cache to 128KB
+thread block = 0,0,0
+Destroy streams for kernel 2: size 0
+kernel_name = _Z10l2_hit_latPjS_PmS0_ 
+kernel_launch_uid = 2 
+kernel_stream_id = 0
+gpu_sim_cycle = 8727047
+gpu_sim_insn = 58466
+gpu_ipc =       0.0067
+gpu_tot_sim_cycle = 20512335
+gpu_tot_sim_insn = 58820326
+gpu_tot_ipc =       2.8676
+gpu_tot_issued_cta = 2
+gpu_occupancy = 2.0833% 
+gpu_tot_occupancy = 2.0833% 
+max_total_param_size = 0
+gpu_stall_dramfull = 0
+gpu_stall_icnt2sh    = 0
+partiton_level_parallism =       0.0042
+partiton_level_parallism_total  =       0.1044
+partiton_level_parallism_util =       1.0000
+partiton_level_parallism_util_total  =       1.0786
+L2_BW  =       0.1734 GB/Sec
+L2_BW_total  =       4.2877 GB/Sec
+gpu_total_sim_rate=120780
+
+========= Core cache stats =========
+L1I_cache:
+	L1I_total_cache_accesses = 0
+	L1I_total_cache_misses = 0
+	L1I_total_cache_pending_hits = 0
+	L1I_total_cache_reservation_fails = 0
+L1D_cache:
+	L1D_cache_core[0]: Access = 2105347, Miss = 2105347, Miss_rate = 1.000, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[1]: Access = 4099, Miss = 1027, Miss_rate = 0.251, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[2]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[3]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[4]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[5]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[6]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[7]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[8]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[9]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[10]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[11]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[12]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[13]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[14]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[15]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[16]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[17]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[18]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[19]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[20]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[21]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[22]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[23]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[24]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[25]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[26]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[27]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[28]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[29]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[30]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[31]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[32]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[33]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[34]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_cache_core[35]: Access = 0, Miss = 0, Miss_rate = -nan, Pending_hits = 0, Reservation_fails = 0
+	L1D_total_cache_accesses = 2109446
+	L1D_total_cache_misses = 2106374
+	L1D_total_cache_miss_rate = 0.9985
+	L1D_total_cache_pending_hits = 0
+	L1D_total_cache_reservation_fails = 0
+	L1D_cache_data_port_util = 0.000
+	L1D_cache_fill_port_util = 0.000
+L1C_cache:
+	L1C_total_cache_accesses = 0
+	L1C_total_cache_misses = 0
+	L1C_total_cache_pending_hits = 0
+	L1C_total_cache_reservation_fails = 0
+L1T_cache:
+	L1T_total_cache_accesses = 0
+	L1T_total_cache_misses = 0
+	L1T_total_cache_pending_hits = 0
+	L1T_total_cache_reservation_fails = 0
+
+Total_core_cache_stats:
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][MISS] = 2048
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][SECTOR_MISS] = 6144
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[CONST_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[TEXTURE_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][HIT] = 3072
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][MISS] = 524550
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][SECTOR_MISS] = 1573632
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][WRITE_ALLOCATED] = 2098182
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[CHIPLET_ACC_W][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[LOCAL_ACC_W][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WRBK_ACC][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WRBK_ACC][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[INST_ACC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L1_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][HIT_RESERVED] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][SECTOR_MISS] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][MSHR_HIT] = 0
+	Total_core_cache_stats_breakdown[L2_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_R][TOTAL_ACCESS] = 8192
+	Total_core_cache_stats_breakdown[GLOBAL_ACC_W][TOTAL_ACCESS] = 2101254
+
+Total_core_cache_fail_stats:
+ctas_completed 2, Shader 0 warp_id issue ditsribution:
+warp_id:
+0, 
+distro:
+1845335, 
+gpgpu_n_tot_thrd_icount = 60927616
+gpgpu_n_tot_w_icount = 1903988
+gpgpu_n_stall_shd_mem = 262144
+gpgpu_n_mem_read_local = 0
+gpgpu_n_mem_write_local = 0
+gpgpu_n_mem_read_global = 40961
+gpgpu_n_mem_write_global = 2101254
+gpgpu_n_mem_texture = 0
+gpgpu_n_mem_const = 0
+gpgpu_n_load_insn  = 65537
+gpgpu_n_store_insn = 8392719
+gpgpu_n_shmem_insn = 0
+gpgpu_n_sstarr_insn = 0
+gpgpu_n_tex_insn = 0
+gpgpu_n_const_mem_insn = 0
+gpgpu_n_param_mem_insn = 0
+gpgpu_n_shmem_bkconflict = 0
+gpgpu_n_l1cache_bkconflict = 0
+gpgpu_n_intrawarp_mshr_merge = 0
+gpgpu_n_cmem_portconflict = 0
+gpgpu_stall_shd_mem[c_mem][resource_stall] = 0
+gpgpu_stall_shd_mem[s_mem][bk_conf] = 0
+gpgpu_stall_shd_mem[gl_mem][resource_stall] = 0
+gpgpu_stall_shd_mem[gl_mem][coal_stall] = 262144
+gpgpu_stall_shd_mem[gl_mem][data_port_stall] = 0
+gpu_reg_bank_conflict_stalls = 0
+Warp Occupancy Distribution:
+Stall:203	W0_Idle:61537599	W0_Scoreboard:18607744	W1:58466	W2:0	W3:0	W4:10298	W5:0	W6:0	W7:0	W8:0	W9:0	W10:0	W11:0	W12:0	W13:0	W14:0	W15:0	W16:0	W17:0	W18:0	W19:0	W20:0	W21:0	W22:0	W23:0	W24:0	W25:0	W26:0	W27:0	W28:9	W29:0	W30:0	W31:0	W32:1835013
+single_issue_nums: WS0:1903988	WS1:0	WS2:0	WS3:0	
+dual_issue_nums: WS0:0	WS1:0	WS2:0	WS3:0	
+traffic_breakdown_coretomem[GLOBAL_ACC_R] = 327688 {8:40961,}
+traffic_breakdown_coretomem[GLOBAL_ACC_W] = 84050160 {40:2101254,}
+traffic_breakdown_memtocore[GLOBAL_ACC_R] = 1638440 {40:40961,}
+traffic_breakdown_memtocore[GLOBAL_ACC_W] = 16810032 {8:2101254,}
+maxmflatency = 874 
+max_icnt2mem_latency = 44 
+maxmrqlatency = 0 
+max_icnt2sh_latency = 6 
+averagemflatency = 302 
+avg_icnt2mem_latency = 39 
+avg_mrq_latency = 0 
+avg_icnt2sh_latency = 2 
+mrq_lat_table:272643 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+dq_lat_table:0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+mf_lat_table:0 	0 	0 	0 	0 	0 	0 	0 	2134023 	8192 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+icnt2mem_lat_table:0 	32769 	0 	0 	0 	2109446 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+icnt2sh_lat_table:0 	1963882 	178333 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+mf_lat_pw_table:0 	0 	0 	0 	0 	0 	0 	0 	26894 	8191 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	0 	
+maximum concurrent accesses to same row:
+dram[0]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[1]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[2]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[3]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[4]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[5]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[6]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+dram[7]:        64        64        64        64        64        64        64        64        64        64        64        64        16        16        16        16 
+maximum service time to same row:
+dram[0]:   2670638   2670636   2364807   2364804   2362630   2362625   2670636   2670634   3588480   3591938   4439507   4442966   4432542   4436002   3586302   3589763 
+dram[1]:   2656771   2656771   2364827   2364821   2362611   2362608   2656769   2656769   3581565   3585028   4446417   4449880   4439489   4442950   3579353   3582813 
+dram[2]:   2698399   2698363   2364844   2364840   2362594   2362590   2698397   2698361   3574653   3578115   4425681   4429144   4418645   4422106   3572404   3575866 
+dram[3]:   2684499   2684499   2364861   2364858   2362576   2362571   2684496   2684497   3567740   3571200   4432594   4436055   4425592   4429055   3565454   3568916 
+dram[4]:   2615179   2615177   2364880   2364875   2362557   2362554   2615177   4405221   3560829   3564289   4467151   4470611   4460331   4463789   3558509   3561967 
+dram[5]:   2601315   2601314   2364898   2364894   2362540   2362536   2601313   2601312   3553912   3557372   4474061   4477523   4467275   4470739   3551556   3555015 
+dram[6]:   2642909   2642909   2364915   2364912   2362523   2362517   2642906   4391356   3547004   3550463   4453330   4456791   4446436   4449899   3544610   3548071 
+dram[7]:   2629043   2629043   2364934   2364929   2362503   2362499   2629041   2629041   3540093   3543553   4460240   4463700   4453383   4456843   3537665   3541123 
+average row accesses per activate:
+dram[0]: 16.369230 16.369230 16.369230 16.369230 16.259542 16.259542 16.358778 16.366413 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[1]: 16.369230 16.369230 16.369230 16.369230 16.259542 16.259542 16.358778 16.358778 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[2]: 16.369230 16.369230 16.369230 16.369230 16.251909 16.251909 16.358778 16.358778 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[3]: 16.369230 16.369230 16.369230 16.369230 16.251909 16.251909 16.358778 16.358778 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[4]: 16.369230 16.369230 16.369230 16.369230 16.251909 16.251909 16.351145 16.358778 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[5]: 16.369230 16.369230 16.369230 16.369230 16.251909 16.251909 16.351145 16.351145 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[6]: 16.369230 16.369230 16.369230 16.369230 16.251909 16.251909 16.358778 16.366413 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+dram[7]: 16.369230 16.369230 16.369230 16.369230 16.251909 16.251909 16.358778 16.358778 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 16.369230 
+average row locality = 272643/16672 = 16.353348
+number of total memory accesses made:
+dram[0]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[1]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[2]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[3]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[4]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[5]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[6]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+dram[7]:         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0         0 
+total accesses: 0
+min_bank_accesses = 0!
+min_chip_accesses = 0!
+number of total read accesses:
+dram[0]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[1]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[2]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[3]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[4]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[5]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[6]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+dram[7]:        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64        64 
+total dram reads = 8192
+bank skew: 64/64 = 1.00
+chip skew: 1024/1024 = 1.00
+number of total write accesses:
+dram[0]:      8256      8256      8256      8256      8264      8264      8316      8320      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[1]:      8256      8256      8256      8256      8264      8264      8316      8316      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[2]:      8256      8256      8256      8256      8260      8260      8316      8316      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[3]:      8256      8256      8256      8256      8260      8260      8316      8316      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[4]:      8256      8256      8256      8256      8260      8260      8312      8316      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[5]:      8256      8256      8256      8256      8260      8260      8312      8312      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[6]:      8256      8256      8256      8256      8260      8260      8316      8320      8256      8256      8256      8256      8256      8256      8256      8256 
+dram[7]:      8256      8256      8256      8256      8260      8260      8316      8316      8256      8256      8256      8256      8256      8256      8256      8256 
+total dram writes = 1057804
+bank skew: 8320/8256 = 1.01
+chip skew: 132236/132216 = 1.00
+average mf latency per bank:
+dram[0]:        670       664       610       604       600       595       597       591       601       595       601       595       601       595       601       595
+dram[1]:        670       664       610       604       600       595       597       591       601       595       601       595       601       595       601       595
+dram[2]:        670       664       606       600       601       595       597       591       601       595       601       595       601       595       601       595
+dram[3]:        670       664       606       600       601       595       597       591       601       595       601       595       601       595       601       595
+dram[4]:        665       659       606       600       601       595       597       591       601       595       601       595       601       595       601       595
+dram[5]:        665       659       606       600       601       595       597       591       601       595       601       595       601       595       601       595
+dram[6]:        670       664       606       600       601       595       597       591       601       595       601       595       601       595       601       595
+dram[7]:        670       664       606       600       601       595       597       591       601       595       601       595       601       595       601       595
+maximum mf latency per bank:
+dram[0]:        872       873       874       872       872       872       871       871       872       871       872       871       871       871       872       872
+dram[1]:        871       871       872       871       872       872       872       872       872       872       872       871       872       872       872       871
+dram[2]:        873       873       872       872       872       873       871       872       872       871       872       871       872       871       872       871
+dram[3]:        871       871       871       871       871       872       874       872       872       874       872       872       872       874       872       872
+dram[4]:        872       871       871       872       872       871       873       871       872       871       873       871       871       871       871       874
+dram[5]:        872       874       873       871       872       874       871       872       871       872       872       871       872       872       871       871
+dram[6]:        872       871       872       871       872       871       871       871       872       873       872       872       872       871       872       872
+dram[7]:        872       872       873       872       872       872       871       872       872       871       871       874       871       872       871       871
+LRC stats:
+LRC_subpartition_num_lrc_to_l2_sectors.sum = 0
+LRC_subpartition_num_icnt_to_lrc_sectors.sum = 0
+Number of LRC to L2 sectors: 0
+Number of ICNT to LRC sectors: 0
+Number of LRC to L2 bytes: 0
+Number of ICNT to LRC bytes: 0
+LRC compression ratio: 0.0
+LRC_subpartition_l2_stall_due_to_lrc_full.sum = 0
+Inter-chiplet stats:
+interchip_read_requests = 0
+interchip_write_requests = 0
+Total inter-chiplet requests: 0
+Memory Partition 0: 
+Cache L2_bank_000:
+MSHR contents
+
+Cache L2_bank_001:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[0]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821761 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34083 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132236 bw_util=0.008334
+n_activity=1023128 dram_eff=0.521
+bk0: 64a 63908496i bk1: 64a 63909479i bk2: 64a 63908488i bk3: 64a 63909482i bk4: 64a 63908400i bk5: 64a 63909328i bk6: 64a 63908223i bk7: 64a 63909148i bk8: 64a 63908508i bk9: 64a 63909472i bk10: 64a 63908506i bk11: 64a 63909457i bk12: 64a 63908505i bk13: 64a 63909468i bk14: 64a 63908474i bk15: 64a 63909435i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938855
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937445
+Bank_Level_Parallism = 1.312459
+Bank_Level_Parallism_Col = 1.280790
+Bank_Level_Parallism_Ready = 1.031970
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.280790 
+
+BW Util details:
+bwutil = 0.008334 
+total_CMD = 63959153 
+util_bw = 533040 
+Wasted_Col = 132276 
+Wasted_Row = 24864 
+Idle = 63268973 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21892 
+WTRc_limit = 0 
+RTWc_limit = 4483 
+CCDLc_limit = 111906 
+rwq = 0 
+CCDLc_limit_alone = 111906 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4483 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821761 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132236 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34083 
+total_req = 133260 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133260 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002084 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000146 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 1: 
+Cache L2_bank_002:
+MSHR contents
+
+Cache L2_bank_003:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[1]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821763 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34082 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132232 bw_util=0.008334
+n_activity=1023031 dram_eff=0.521
+bk0: 64a 63908446i bk1: 64a 63909382i bk2: 64a 63908512i bk3: 64a 63909492i bk4: 64a 63908388i bk5: 64a 63909429i bk6: 64a 63908190i bk7: 64a 63909193i bk8: 64a 63908453i bk9: 64a 63909464i bk10: 64a 63908494i bk11: 64a 63909459i bk12: 64a 63908486i bk13: 64a 63909481i bk14: 64a 63908452i bk15: 64a 63909479i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938853
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937443
+Bank_Level_Parallism = 1.312660
+Bank_Level_Parallism_Col = 1.280992
+Bank_Level_Parallism_Ready = 1.032061
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.280992 
+
+BW Util details:
+bwutil = 0.008334 
+total_CMD = 63959153 
+util_bw = 533024 
+Wasted_Col = 132240 
+Wasted_Row = 24864 
+Idle = 63269025 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21905 
+WTRc_limit = 0 
+RTWc_limit = 4495 
+CCDLc_limit = 111856 
+rwq = 0 
+CCDLc_limit_alone = 111856 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4495 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821763 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132232 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34082 
+total_req = 133256 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133256 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000131 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 2: 
+Cache L2_bank_004:
+MSHR contents
+
+Cache L2_bank_005:
+MSHR contents
+
+In Dram Latency Queue (total = 1): 
+Ready @ 20512627 -   mf: uid=3360022, sid01:w4294967295, part=2, addr=0x50481b780, store, size=128, L2_WRBK  status = IN_PARTITION_DRAM_LATENCY_QUEUE (20512077), 
+DRAM[2]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821777 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34080 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132224 bw_util=0.008333
+n_activity=1022989 dram_eff=0.521
+bk0: 64a 63908485i bk1: 64a 63909424i bk2: 64a 63908560i bk3: 64a 63909477i bk4: 64a 63908432i bk5: 64a 63909399i bk6: 64a 63908196i bk7: 64a 63909195i bk8: 64a 63908505i bk9: 64a 63909468i bk10: 64a 63908503i bk11: 64a 63909419i bk12: 64a 63908507i bk13: 64a 63909473i bk14: 64a 63908520i bk15: 64a 63909413i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938850
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937440
+Bank_Level_Parallism = 1.312352
+Bank_Level_Parallism_Col = 1.280771
+Bank_Level_Parallism_Ready = 1.032028
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.280771 
+
+BW Util details:
+bwutil = 0.008333 
+total_CMD = 63959153 
+util_bw = 532992 
+Wasted_Col = 132283 
+Wasted_Row = 24864 
+Idle = 63269014 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21897 
+WTRc_limit = 0 
+RTWc_limit = 4496 
+CCDLc_limit = 111880 
+rwq = 0 
+CCDLc_limit_alone = 111880 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4496 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821777 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132224 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34080 
+total_req = 133248 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133248 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000175 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 3: 
+Cache L2_bank_006:
+MSHR contents
+
+Cache L2_bank_007:
+MSHR contents
+
+In Dram Latency Queue (total = 1): 
+Ready @ 20512882 -   mf: uid=3361044, sid01:w4294967295, part=3, addr=0x504813b80, store, size=128, L2_WRBK  status = IN_PARTITION_DRAM_LATENCY_QUEUE (20512332), 
+DRAM[3]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821771 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34080 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132224 bw_util=0.008333
+n_activity=1022945 dram_eff=0.521
+bk0: 64a 63908457i bk1: 64a 63909522i bk2: 64a 63908527i bk3: 64a 63909469i bk4: 64a 63908389i bk5: 64a 63909388i bk6: 64a 63908202i bk7: 64a 63909191i bk8: 64a 63908473i bk9: 64a 63909430i bk10: 64a 63908447i bk11: 64a 63909516i bk12: 64a 63908479i bk13: 64a 63909506i bk14: 64a 63908498i bk15: 64a 63909407i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938850
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937440
+Bank_Level_Parallism = 1.312595
+Bank_Level_Parallism_Col = 1.281097
+Bank_Level_Parallism_Ready = 1.031850
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.281030 
+
+BW Util details:
+bwutil = 0.008333 
+total_CMD = 63959153 
+util_bw = 532992 
+Wasted_Col = 132226 
+Wasted_Row = 24864 
+Idle = 63269071 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21894 
+WTRc_limit = 0 
+RTWc_limit = 4499 
+CCDLc_limit = 111826 
+rwq = 0 
+CCDLc_limit_alone = 111826 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4499 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821771 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132224 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34080 
+total_req = 133248 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133248 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000131 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 4: 
+Cache L2_bank_008:
+MSHR contents
+
+Cache L2_bank_009:
+MSHR contents
+
+In Dram Latency Queue (total = 1): 
+Ready @ 20512630 -   mf: uid=3360031, sid01:w4294967295, part=4, addr=0x50481b980, store, size=128, L2_WRBK  status = IN_PARTITION_DRAM_LATENCY_QUEUE (20512080), 
+DRAM[4]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821777 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34079 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132220 bw_util=0.008333
+n_activity=1022997 dram_eff=0.521
+bk0: 64a 63908497i bk1: 64a 63909513i bk2: 64a 63908441i bk3: 64a 63909396i bk4: 64a 63908470i bk5: 64a 63909446i bk6: 64a 63908166i bk7: 64a 63909164i bk8: 64a 63908469i bk9: 64a 63909511i bk10: 64a 63908472i bk11: 64a 63909463i bk12: 64a 63908476i bk13: 64a 63909484i bk14: 64a 63908524i bk15: 64a 63909458i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938848
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937438
+Bank_Level_Parallism = 1.312348
+Bank_Level_Parallism_Col = 1.280692
+Bank_Level_Parallism_Ready = 1.031981
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.280692 
+
+BW Util details:
+bwutil = 0.008333 
+total_CMD = 63959153 
+util_bw = 532976 
+Wasted_Col = 132315 
+Wasted_Row = 24864 
+Idle = 63268998 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21909 
+WTRc_limit = 0 
+RTWc_limit = 4498 
+CCDLc_limit = 111928 
+rwq = 0 
+CCDLc_limit_alone = 111928 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4498 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821777 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132220 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34079 
+total_req = 133244 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133244 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000146 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 5: 
+Cache L2_bank_010:
+MSHR contents
+
+Cache L2_bank_011:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[5]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821784 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34078 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132216 bw_util=0.008333
+n_activity=1022875 dram_eff=0.521
+bk0: 64a 63908499i bk1: 64a 63909500i bk2: 64a 63908486i bk3: 64a 63909485i bk4: 64a 63908474i bk5: 64a 63909394i bk6: 64a 63908159i bk7: 64a 63909061i bk8: 64a 63908519i bk9: 64a 63909465i bk10: 64a 63908500i bk11: 64a 63909506i bk12: 64a 63908492i bk13: 64a 63909441i bk14: 64a 63908513i bk15: 64a 63909455i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938846
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937436
+Bank_Level_Parallism = 1.312562
+Bank_Level_Parallism_Col = 1.280882
+Bank_Level_Parallism_Ready = 1.031959
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.280882 
+
+BW Util details:
+bwutil = 0.008333 
+total_CMD = 63959153 
+util_bw = 532960 
+Wasted_Col = 132227 
+Wasted_Row = 24864 
+Idle = 63269102 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21913 
+WTRc_limit = 0 
+RTWc_limit = 4483 
+CCDLc_limit = 111852 
+rwq = 0 
+CCDLc_limit_alone = 111852 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4483 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821784 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132216 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34078 
+total_req = 133240 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133240 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000167 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 6: 
+Cache L2_bank_012:
+MSHR contents
+
+Cache L2_bank_013:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[6]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821769 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34081 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132228 bw_util=0.008334
+n_activity=1022971 dram_eff=0.521
+bk0: 64a 63908515i bk1: 64a 63909514i bk2: 64a 63908440i bk3: 64a 63909439i bk4: 64a 63908454i bk5: 64a 63909450i bk6: 64a 63908163i bk7: 64a 63909050i bk8: 64a 63908471i bk9: 64a 63909513i bk10: 64a 63908461i bk11: 64a 63909434i bk12: 64a 63908504i bk13: 64a 63909434i bk14: 64a 63908466i bk15: 64a 63909493i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938852
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937441
+Bank_Level_Parallism = 1.312684
+Bank_Level_Parallism_Col = 1.281123
+Bank_Level_Parallism_Ready = 1.032225
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.281123 
+
+BW Util details:
+bwutil = 0.008334 
+total_CMD = 63959153 
+util_bw = 533008 
+Wasted_Col = 132233 
+Wasted_Row = 24864 
+Idle = 63269048 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21914 
+WTRc_limit = 0 
+RTWc_limit = 4496 
+CCDLc_limit = 111840 
+rwq = 0 
+CCDLc_limit_alone = 111840 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4496 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821769 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132228 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34081 
+total_req = 133252 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133252 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000146 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+Memory Partition 7: 
+Cache L2_bank_014:
+MSHR contents
+
+Cache L2_bank_015:
+MSHR contents
+
+In Dram Latency Queue (total = 0): 
+DRAM[7]: 16 bks, busW=2 BL=16 CL=24, tRRD=12 tCCD=4, tRCD=24 tRAS=55 tRP=24 tRC=78
+n_cmd=63959153 n_nop=63821771 n_act=2084 n_pre=2068 n_ref_event=0 n_req=34080 n_rd=1024 n_rd_L2_A=0 n_write=0 n_wr_bk=132224 bw_util=0.008333
+n_activity=1022982 dram_eff=0.521
+bk0: 64a 63908536i bk1: 64a 63909426i bk2: 64a 63908445i bk3: 64a 63909416i bk4: 64a 63908453i bk5: 64a 63909492i bk6: 64a 63908180i bk7: 64a 63909180i bk8: 64a 63908500i bk9: 64a 63909422i bk10: 64a 63908500i bk11: 64a 63909390i bk12: 64a 63908516i bk13: 64a 63909482i bk14: 64a 63908492i bk15: 64a 63909510i 
+
+------------------------------------------------------------------------
+
+Row_Buffer_Locality = 0.938850
+Row_Buffer_Locality_read = 0.984375
+Row_Buffer_Locality_write = 0.937440
+Bank_Level_Parallism = 1.312452
+Bank_Level_Parallism_Col = 1.280840
+Bank_Level_Parallism_Ready = 1.031820
+write_to_read_ratio_blp_rw_average = 0.997880
+GrpLevelPara = 1.280840 
+
+BW Util details:
+bwutil = 0.008333 
+total_CMD = 63959153 
+util_bw = 532992 
+Wasted_Col = 132261 
+Wasted_Row = 24864 
+Idle = 63269036 
+
+BW Util Bottlenecks: 
+RCDc_limit = 384 
+RCDWRc_limit = 21901 
+WTRc_limit = 0 
+RTWc_limit = 4494 
+CCDLc_limit = 111868 
+rwq = 0 
+CCDLc_limit_alone = 111868 
+WTRc_limit_alone = 0 
+RTWc_limit_alone = 4494 
+
+Commands details: 
+total_CMD = 63959153 
+n_nop = 63821771 
+Read = 1024 
+Write = 0 
+L2_Alloc = 0 
+L2_WB = 132224 
+n_act = 2084 
+n_pre = 2068 
+n_ref = 0 
+n_req = 34080 
+total_req = 133248 
+
+Dual Bus Interface Util: 
+issued_total_row = 4152 
+issued_total_col = 133248 
+Row_Bus_Util =  0.000065 
+CoL_Bus_Util = 0.002083 
+Either_Row_CoL_Bus_Util = 0.002148 
+Issued_on_Two_Bus_Simul_Util = 0.000000 
+issued_two_Eff = 0.000131 
+queue_avg = 0.000000 
+
+
+dram_util_bins: 0 0 0 0 0 0 0 0 0 0
+dram_eff_bins: 0 0 0 0 0 0 0 0 0 0
+mrqq: max=0 avg=0
+
+========= L2 cache stats =========
+L2_cache_bank[0]: Access = 134032, Miss = 131652, Miss_rate = 0.982, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[1]: Access = 134033, Miss = 131653, Miss_rate = 0.982, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[2]: Access = 134032, Miss = 131652, Miss_rate = 0.982, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[3]: Access = 134032, Miss = 131652, Miss_rate = 0.982, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[4]: Access = 133888, Miss = 131648, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[5]: Access = 133889, Miss = 131649, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[6]: Access = 133889, Miss = 131649, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[7]: Access = 133888, Miss = 131648, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[8]: Access = 133744, Miss = 131644, Miss_rate = 0.984, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[9]: Access = 133746, Miss = 131646, Miss_rate = 0.984, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[10]: Access = 133744, Miss = 131644, Miss_rate = 0.984, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[11]: Access = 133744, Miss = 131644, Miss_rate = 0.984, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[12]: Access = 133888, Miss = 131648, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[13]: Access = 133890, Miss = 131649, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[14]: Access = 133888, Miss = 131648, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_cache_bank[15]: Access = 133888, Miss = 131648, Miss_rate = 0.983, Pending_hits = 0, Reservation_fails = 0
+L2_total_cache_accesses = 2142215
+L2_total_cache_misses = 2106374
+L2_total_cache_miss_rate = 0.9833
+L2_total_cache_pending_hits = 0
+L2_total_cache_reservation_fails = 0
+L2_total_cache_breakdown:
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][HIT] = 32769
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][MISS] = 2048
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][SECTOR_MISS] = 6144
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[CONST_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[TEXTURE_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][HIT] = 3072
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][MISS] = 524550
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][SECTOR_MISS] = 1573632
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][WRITE_ALLOCATED] = 2098182
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[CHIPLET_ACC_W][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[LOCAL_ACC_W][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][HIT] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][MISS] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L1_WRBK_ACC][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][HIT] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][MISS] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L2_WRBK_ACC][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][HIT] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][MISS] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[INST_ACC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][HIT] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][MISS] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L1_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][HIT] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][HIT_RESERVED] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][MISS] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][RESERVATION_FAIL] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][SECTOR_MISS] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][MSHR_HIT] = 0
+	L2_cache_stats_breakdown[L2_WR_ALLOC_R][WRITE_ALLOCATED] = 0
+	L2_cache_stats_breakdown[GLOBAL_ACC_R][TOTAL_ACCESS] = 40961
+	L2_cache_stats_breakdown[GLOBAL_ACC_W][TOTAL_ACCESS] = 2101254
+L2_total_cache_reservation_fail_breakdown:
+L2_cache_data_port_util = 0.004
+L2_cache_fill_port_util = 0.000
+
+icnt_total_pkts_mem_to_simt=2142215
+icnt_total_pkts_simt_to_mem=2142215
+LD_mem_lat_dist  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+ST_mem_lat_dist  0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+----------------------------Interconnect-DETAILS--------------------------------
+Req_Network_injected_packets_num = 2142215
+Req_Network_cycles = 20512335
+Req_Network_injected_packets_per_cycle =       0.1044 
+Req_Network_conflicts_per_cycle =       0.0000
+Req_Network_conflicts_per_cycle_util =       0.0000
+Req_Bank_Level_Parallism =       1.0000
+Req_Network_in_buffer_full_per_cycle =       0.0000
+Req_Network_in_buffer_avg_util =       0.0000
+Req_Network_out_buffer_full_per_cycle =       0.0000
+Req_Network_out_buffer_avg_util =       0.0089
+
+Reply_Network_injected_packets_num = 2142215
+Reply_Network_cycles = 20512335
+Reply_Network_injected_packets_per_cycle =        0.1044
+Reply_Network_conflicts_per_cycle =        0.0177
+Reply_Network_conflicts_per_cycle_util =       0.1698
+Reply_Bank_Level_Parallism =       1.0000
+Reply_Network_in_buffer_full_per_cycle =       0.0000
+Reply_Network_in_buffer_avg_util =       0.0020
+Reply_Network_out_buffer_full_per_cycle =       0.0000
+Reply_Network_out_buffer_avg_util =       0.0029
+----------------------------END-of-Interconnect-DETAILS-------------------------
+
+
+gpgpu_simulation_time = 0 days, 0 hrs, 8 min, 7 sec (487 sec)
+gpgpu_simulation_rate = 120780 (inst/sec)
+gpgpu_simulation_rate = 42119 (cycle/sec)
+gpgpu_silicon_slowdown = 30461x
+GPGPU-Sim: *** simulation thread exiting ***
+GPGPU-Sim: *** exit detected ***

@@ -1,0 +1,15 @@
+bench,kernel,sim_cycles,hw_cycles,error_pct
+chase,"init_chain(unsigned int *, unsigned int)",1128,5154.0,-78.1
+chase,"chase_l2(const unsigned int *, unsigned int *)",4223078,4115737.0,2.6
+chase,"flush(float4 *, unsigned int)",248393,368161.0,-32.5
+chase,"chase_dram(const unsigned int *, unsigned int *)",4224001,4218406.0,0.1
+chase,"init_chain(unsigned int *, unsigned int)",490,3136.0,-84.4
+chase,"chase_l1(const unsigned int *, unsigned int *)",336190,337702.0,-0.4
+chase,chase_shared(unsigned int *),246323,248922.0,-1.0
+chase,"chase_l2(const unsigned int *, unsigned int *)",2243369,2277012.0,-1.5
+l1_lat,"l1_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *, unsigned int, unsigned int)",1043191,1158592.0,-10.0
+l2_lat,"l2_hit_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *)",8727046,9034306.0,-3.4
+l2_lat,"l1_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *, unsigned int, unsigned int)",1043190,1341478.0,-22.2
+mem_lat,"mem_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *, unsigned int)",9111071,13665129.0,-33.3
+mem_lat,"l2_hit_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *)",8727042,9139188.0,-4.5
+shared_lat,"shared_lat(unsigned int *, unsigned int *, unsigned long *, unsigned int)",172435,269980.0,-36.1

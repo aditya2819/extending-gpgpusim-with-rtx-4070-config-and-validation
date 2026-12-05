@@ -1,0 +1,16 @@
+bench,kernel,sim_cycles,hw_cycles,error_pct
+bw,"write_buf(float4 *, unsigned int)",251850,284322.0,-11.4
+bw,"write_buf(float4 *, unsigned int)",340703,480403.0,-29.1
+bw,"read_buf(const float4 *, unsigned int, float *)",565606,426448.0,32.6
+bw,"read_buf(const float4 *, unsigned int, float *)",45792,52123.0,-12.1
+bw,"read_buf(const float4 *, unsigned int, float *)",24776,16496.0,50.2
+bw,smem_read(float *),11655,11585.0,0.6
+bw,"fma(float *, float)",7182,7075.0,1.5
+chase,"init_chain(unsigned int *, unsigned int)",3621,5154.0,-29.7
+chase,"chase_l2(const unsigned int *, unsigned int *)",4225604,4115737.0,2.7
+chase,"flush(float4 *, unsigned int)",251182,368161.0,-31.8
+chase,"chase_dram(const unsigned int *, unsigned int *)",4226457,4218406.0,0.2
+chase,"init_chain(unsigned int *, unsigned int)",2990,3136.0,-4.7
+chase,"chase_l1(const unsigned int *, unsigned int *)",338688,337702.0,0.3
+chase,chase_shared(unsigned int *),248823,248922.0,-0.0
+chase,"chase_l2(const unsigned int *, unsigned int *)",2245866,2277012.0,-1.4

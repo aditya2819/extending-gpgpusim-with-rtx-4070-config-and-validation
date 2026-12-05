@@ -9,6 +9,43 @@ All errors compare simulated cycles against Nsight Compute hardware cycles for t
 - **r:** the Pearson correlation of per-kernel cycles.
 
 Only v1.0 and v1.4 commit a full set of simulator logs and results (`validation/results`). The numbers for v1.1–v1.3 are recorded in this file.
+## v1.2: Microbenchmark calibration
+
+**Problem.** Pipeline, cache and DRAM latencies, the L2 organisation and the ALU latencies were all copied from the RTX 3070 (Ampere) config and never checked against Ada.
+
+**Fix.**
+- [validation/ubench/](validation/ubench) runs small kernels on both the GPU (Nsight Compute, base clocks) and the simulator:
+  - single-thread pointer chases for L1, shared memory, L2 and DRAM latency;
+  - L2 and shared-memory bandwidth kernels and FMA throughput;
+  - Accel-Sim's `config_int/fpu/dpu/sfu` latency tests.
+- [ubench.sh](validation/ubench/ubench.sh) runs the sweeps and [compare_ubench.py](validation/ubench/compare_ubench.py) tabulates them.
+- [profile_detail.sh](validation/profile_detail.sh) collects detailed Nsight Compute counters for the SGEMMs to compare against the simulator. That comparison is what pointed at the spin loops fixed in v1.3.
+
+| Parameter | 3070 value | v1.2 | Microbenchmark: sim vs HW |
+|---|---|---|---|
+| `-gpgpu_kernel_launch_latency` | 5000 | 2500 | short kernels within 2%. 5000 doubled the fixed overhead, 0 made them 20–35% too fast |
+| `-gpgpu_l1_latency` | 39 | 27 | L1 chase 41.3 vs 41.2 cycles/load. The simulator adds ~7 cycles of address arithmetic per hop that the hardware hides |
+| `-gpgpu_smem_latency` | 29 | 17 | shared chase 30.4 vs 30.4 cycles/load |
+| `-gpgpu_l2_rop_latency` | 187 | 254 | L2 chase 274.2 vs 278.0 cycles/load |
+| `-dram_latency` | 254 | 230 | DRAM chase 515.9 vs 514.9 cycles/load |
+| L2 slices (`-gpgpu_n_sub_partition_per_mchannel`) | 16 (2 per channel) | 32 (4 per channel, 1 MB each) | 8 MB L2-resident read within 6% of ~650 GB/s. With 16 slices it was 50% too slow |
+| `trace.config` INT / FP32 / DP / SFU latency | 2 / 2 / 64 / 21 | 4 / 4 / 54 / 23 | Accel-Sim latency microbenchmarks; FMA throughput +1.5% |
+
+Shared-memory bandwidth is within +0.4%.
+
+**Result.**
+
+| Model | Total error | MAPE | r |
+|---|---|---|---|
+| ACT | +437% → +494% | 275% → 287% | 0.851 |
+| TD-MPC | +291% → +323% | 108% → 91% | 0.977 |
+| SmolVLA | +52% → **+16.1%** | 48% → **17.7%** | 0.818 |
+
+(The "before" values are v1.1's, which were measured at 1605 MHz.)
+- SmolVLA, which is mostly small elementwise kernels, improved the most.
+- Non-GEMM kernel families in all models are now mostly within ±13%.
+- ACT and TD-MPC got worse: with memory timing now correct, the SGEMM spin traffic dominated even more (fixed in v1.3).
+
 ## v1.1: Same measurement setup on both sides
 
 **Problem.** By default Nsight Compute flushes every cache before each kernel, so every kernel starts cold. The simulator keeps L1/L2 contents from one kernel to the next, so the two sides were measuring different things.

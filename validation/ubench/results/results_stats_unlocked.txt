@@ -1,0 +1,1144 @@
+SCRIPT_PATH=./gpu-app-collection-partial/src/setup_environment
+GPUAPPS_ROOT=/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/../
+Building libcutil_x86_64.a from vendored SDK sources
+BINDIR=/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/..//bin/12.8
+Building for SM: 89 (CUDA 12.8 supports: 50 52 53 60 61 62 70 72 75 80 86 87 89 90 100 101 120 )
+MAKE_ARGS= GENCODE_SM10= GENCODE_SM11= GENCODE_SM12= GENCODE_SM13= GENCODE_SM20= GENCODE_SM21= GENCODE_SM30= GENCODE_SM32= GENCODE_SM35= GENCODE_SM37= GENCODE_SM50= GENCODE_SM52= GENCODE_SM53= GENCODE_SM60= GENCODE_SM61= GENCODE_SM62= GENCODE_SM70= GENCODE_SM72= GENCODE_SM75= GENCODE_SM80= GENCODE_SM86= GENCODE_SM87= GENCODE_SM88= GENCODE_SM89=-gencode=arch=compute_89,code=[sm_89,compute_89] GENCODE_SM90= GENCODE_SM100= GENCODE_SM103= GENCODE_SM110= GENCODE_SM120= GENCODE_SM121= GENCODE_SM20= GENCODE_SM30= GENCODE_SM35= GENCODE_SM37= GENCODE_SM50= CUBLAS_LIB=cublas_static CUDNN_LIB=cudnn
+Running make in ./gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/
+make: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark'
+mkdir -p /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/bin
+make  -C ubench/atomics/Atomic_add_bw/
+make  -C ubench/atomics/Atomic_add_bw_conflict/
+make  -C ubench/atomics/Atomic_add_bw_diverge/
+make  -C ubench/atomics/Atomic_add_bw_profile/
+make  -C ubench/atomics/Atomic_add_lat/
+make  -C ubench/atomics/Spinlock_simple/
+make  -C ubench/core/MaxFlops_double/
+make  -C ubench/core/MaxFlops_float/
+make  -C ubench/core/MaxFlops_half/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_conflict'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_diverge'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_profile'
+make  -C ubench/core/MaxIops_int32/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Spinlock_simple'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_double'
+make  -C ubench/core/config_dpu/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_lat'
+make  -C ubench/core/config_fpu/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_float'
+make  -C ubench/core/config_int/
+nvcc  atomic_add_bw_conflict.a -o atomic_add_bw_conflict -L -lcudart --cudart shared
+make  -C ubench/core/config_sfu/
+nvcc  atomic_add_bw_diverge.a -o atomic_add_bw_diverge -L -lcudart --cudart shared
+make  -C ubench/core/config_tensor/
+nvcc  atomic_add_bw_profile.a -o atomic_add_bw_profile -L -lcudart --cudart shared
+nvcc  MaxFlops_double.a -o MaxFlops_double -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_fpu'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_half'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_dpu'
+make  -C ubench/core/config_udp/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxIops_int32'
+nvcc -gencode=arch=compute_70,code=\"sm_70,compute_70\" -gencode=arch=compute_75,code=\"sm_75,compute_75\" spinlock_simple.a -o spinlock_simple -L -lcudart --cudart shared
+nvcc  atomic_add_bw.a -o atomic_add_bw -L -lcudart --cudart shared
+make  -C ubench/core/core_config/
+make  -C ubench/core/lat_double/
+make  -C ubench/core/lat_float/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_sfu'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_tensor'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/core/lat_half/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_int'
+nvcc  config_fpu.a -o config_fpu -L -lcudart --cudart shared
+nvcc  MaxFlops_float.a -o MaxFlops_float -L -lcudart --cudart shared
+nvcc  atomic_add_lat.a -o atomic_add_lat -L -lcudart --cudart shared
+nvcc  config_dpu.a -o config_dpu -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_udp'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/core/lat_int32/
+make  -C ubench/core/regfile_bw/
+nvcc  MaxFlops_half.a -o MaxFlops_half -L -lcudart --cudart shared
+nvcc  MaxFlops_int32.a -o MaxIops_int32 -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/core_config'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_double'
+make  -C ubench/core/sfu_bw_fsqrt/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/core/sfu_lat_fsqrt/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  config_sfu.a -o config_sfu -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_float'
+nvcc  config_int.a -o config_int -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/core/tensor_bw_half/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  config_udp.a -o config_udp -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_int32'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_half'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/core/tensor_lat_half/
+nvcc  config_tensor.a -o config_tensor -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  lat_double.a -o lat_double -L -lcudart --cudart shared
+make  -C ubench/l1_cache/l1_access_grain/
+nvcc  core_config.a -o core_config -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/regfile_bw'
+make  -C ubench/l1_cache/l1_adaptive/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/sfu_bw_fsqrt'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/sfu_lat_fsqrt'
+make  -C ubench/l1_cache/l1_associativity/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l1_cache/l1_banks/
+nvcc  lat_float.a -o lat_float -L -lcudart --cudart shared
+make  -C ubench/l1_cache/l1_bw_128/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l1_cache/l1_bw_32f/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future relenvcc  lat_half.a -o lat_half -L -lcudart --cudart shared
+ase (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_access_grain'
+make  -C ubench/l1_cache/l1_bw_32f_unroll/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  lat_int32.a -o lat_int32 -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/tensor_lat_half'
+make  -C ubench/l1_cache/l1_bw_32f_unroll_large/
+nvcc  regfile_bw.a -o regfile_bw -L -lcudart --cudart shared
+nvcc  sfu_lat_fsqrt.a -o sfu_lat_fsqrt -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/tensor_bw_half'
+make  -C ubench/l1_cache/l1_bw_64f/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_banks'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future relenvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+ase (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_adaptive'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_associativity'
+make  -C ubench/l1_cache/l1_bw_64v/
+nvcc  sfu_bw_fsqrt.a -o sfu_bw_fsqrt -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f'
+make  -C ubench/l1_cache/l1_config/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_128'
+nvcc  l1_access_grain.a -o l1_access_grain -L -lcudart --cudart shared
+nvcc  tensor_lat_half.a -o tensor_lat_half -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l1_cache/l1_lat/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_64f'
+nvcc  tensor_bw_half.a -o tensor_bw_half -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f_unroll_large'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f_unroll'
+make  -C ubench/l1_cache/l1_mshr/
+nvcc  l1_adaptive.a -o l1_adaptive -L -lcudart --cudart shared
+nvcc  l1_bw_32f.a -o l1_bw_32f -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_64v'
+nvcc  l1_banks.a -o l1_banks -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l1_cache/l1_sector/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l1_associativity.a -o l1_associativity -L -lcudart --cudart shared
+make  -C ubench/l1_cache/l1_shared_bw/
+nvcc  l1_bw_128.a -o l1_bw_128 -L -lcudart --cudart shared
+make  -C ubench/l1_cache/l1_write_policy/
+nvcc  l1_bw_64f.a -o l1_bw_64f -L -lcudart --cudart shared
+make  -C ubench/l2_cache/l2_access_grain/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_config'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l2_cache/l2_bw_128/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l1_bw_32f_unroll_large.a -o l1_bw_32f_unroll_large -L -lcudart --cudart shared
+make  -C ubench/l2_cache/l2_bw_32f/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_lat'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_mshr'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_sector'
+make  -C ubench/l2_cache/l2_bw_64f/
+nvcc  l1_bw_32f_unroll.a -o l1_bw_32f_unroll -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_shared_bw'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_write_policy'
+make  -C ubench/l2_cache/l2_config/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l1_bw_64v.a -o l1_bw_64v -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l2_cache/l2_copy_engine/
+make  -C ubench/l2_cache/l2_lat/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_access_grain'
+nvcc  l1_config.a -o l1_config -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/l2_cache/l2_write_policy/
+nvcc  l1_lat.a -o l1_lat -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_128'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l1_shared_bw.a -o l1_shared_bw -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l1_write_policy.a -o l1_write_policy -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_32f'
+nvcc  l1_sector.a -o l1_sector -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_copy_engine'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_64f'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l1_mshr.a -o l1_mshr -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_lat'
+make  -C ubench/mem/mem_atom_size/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_config'
+nvcc  l2_access_grain.a -o l2_access_grain -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/mem/mem_bw/
+nvcc  l2_bw_128.a -o l2_bw_128 -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/mem/mem_config/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_write_policy'
+nvcc  l2_bw_32f.a -o l2_bw_32f -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l2_bw_64f.a -o l2_bw_64f -L -lcudart --cudart shared
+make  -C ubench/mem/mem_lat/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  l2_copy_engine.a -o l2_copy_engine -L -lcudart --cudart shared
+make  -C ubench/shd/shared_bank_conflicts/
+nvcc  l2_lat.a -o l2_lat -L -lcudart --cudart shared
+nvcc  l2_config.a -o l2_config -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/shd/shared_bw/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_bw'
+make  -C ubench/shd/shared_bw_64/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/shd/shared_cp_async/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_atom_size'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_config'
+make  -C ubench/shd/shared_lat/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_lat'
+make  -C ubench/shd/shd_config/
+nvcc  l2_write_policy.a -o l2_write_policy -L -lcudart --cudart shared
+make  -C ubench/system/deviceQuery/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  mem_bw.a -o mem_bw -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bw'
+nvcc  mem_atom_size.a -o mem_atom_size -L -lcudart --cudart shared
+make  -C ubench/system/kernel_lat/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_cp_async'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_lat'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bw_64'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/deviceQuery'
+make  -C ubench/system/list_devices/
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shd_config'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  mem_lat.a -o mem_lat -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bank_conflicts'
+make  -C ubench/system/system_config/
+nvcc  shared_bw.a -o shared_bw -L -lcudart --cudart shared
+nvcc  shared_bw_64.a -o shared_bw_64 -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  deviceQuery.o -o deviceQuery -L -lcudart --cudart shared
+make  -C ubench/tma/mbarrier/
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/tma/tma_bulk/
+nvcc  shared_lat.a -o shared_lat -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make  -C ubench/tma/tma_tensor/
+nvcc  mem_config.a -o mem_config -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  shd_config.a -o shd_config -L -lcudart --cudart shared
+nvcc  ldgsts.a -o cp_async -L -lcudart --cudart shared
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/system_config'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/list_devices'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/mbarrier'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/kernel_lat'
+nvcc  sharedBankConflicts.a -o shared_bank_conflicts -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/tma_bulk'
+make[1]: Entering directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/tma_tensor'
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  system_config.a -o system_config -L -lcudart --cudart shared
+nvcc  list_devices.o -o list_devices -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc  kernel_lat.a -o kernel_lat -L -lcudart --cudart shared
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc warning : Support for offline compilation for architectures prior to '<compute/sm/lto>_75' will be removed in a future release (Use -Wno-deprecated-gpu-targets to suppress warning).
+nvcc -gencode=arch=compute_80,code=sm_80 -gencode=arch=compute_80,code=compute_80 -gencode=arch=compute_90a,code=sm_90a -gencode=arch=compute_90a,code=compute_90a -gencode=arch=compute_100a,code=sm_100a -gencode=arch=compute_100a,code=compute_100a -gencode=arch=compute_101,code=sm_101 -gencode=arch=compute_101,code=compute_101 -gencode=arch=compute_120,code=sm_120 -gencode=arch=compute_120,code=compute_120 -std=c++17 mbarrier.a -o mbarrier -L -lcudart --cudart shared
+nvcc -gencode=arch=compute_90a,code=sm_90a -gencode=arch=compute_90a,code=compute_90a -gencode=arch=compute_100a,code=sm_100a -gencode=arch=compute_100a,code=compute_100a -gencode=arch=compute_101,code=sm_101 -gencode=arch=compute_101,code=compute_101 -gencode=arch=compute_120,code=sm_120 -gencode=arch=compute_120,code=compute_120 -std=c++17 tma_tensor.a -o tma_tensor -L -lcudart --cudart shared
+nvcc -gencode=arch=compute_90a,code=sm_90a -gencode=arch=compute_90a,code=compute_90a -gencode=arch=compute_100a,code=sm_100a -gencode=arch=compute_100a,code=compute_100a -gencode=arch=compute_101,code=sm_101 -gencode=arch=compute_101,code=compute_101 -gencode=arch=compute_120,code=sm_120 -gencode=arch=compute_120,code=compute_120 -std=c++17 tma_bulk.a -o tma_bulk -L -lcudart --cudart shared
+mv mbarrier /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/mbarrier/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/mbarrier'
+mv l1_access_grain /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_access_grain/../../../bin/
+mv mem_lat /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_lat/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_access_grain'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_lat'
+mv l1_bw_64f /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_64f/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_64f'
+mv tma_bulk /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/tma_bulk/../../../bin/
+mv config_dpu /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_dpu/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/tma_bulk'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_dpu'
+mv spinlock_simple /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Spinlock_simple/../../../bin/
+mv regfile_bw /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/regfile_bw/../../../bin/
+mv l2_write_policy /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_write_policy/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/regfile_bw'
+mv kernel_lat /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/kernel_lat/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Spinlock_simple'
+mv tensor_lat_half /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/tensor_lat_half/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_write_policy'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/kernel_lat'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/tensor_lat_half'
+mv l1_bw_32f /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f'
+mv config_tensor /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_tensor/../../../bin/
+mv mem_config /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_config/../../../bin/
+mv MaxIops_int32 /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxIops_int32/../../../bin/
+mv shared_bank_conflicts /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bank_conflicts/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_tensor'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_config'
+mv atomic_add_bw /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bank_conflicts'
+mv l1_adaptive /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_adaptive/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxIops_int32'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_adaptive'
+mv l2_lat /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_lat/../../../bin/
+mv l2_bw_32f /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_32f/../../../bin/
+mv l2_bw_64f /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_64f/../../../bin/
+mv l1_sector /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_sector/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_lat'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_64f'
+mv shared_bw /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bw/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_sector'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bw'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_32f'
+mv mem_atom_size /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_atom_size/../../../bin/
+mv l1_config /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_config/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_config'
+mv MaxFlops_double /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_double/../../../bin/
+mv sfu_bw_fsqrt /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/sfu_bw_fsqrt/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_double'
+mv cp_async /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_cp_async/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_atom_size'
+mv l1_lat /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_lat/../../../bin/
+mv l2_config /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_config/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_cp_async'
+mv atomic_add_lat /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_lat/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_config'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/sfu_bw_fsqrt'
+mv tma_tensor /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/tma_tensor/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_lat'
+mv l1_banks /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_banks/../../../bin/
+mv MaxFlops_half /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_half/../../../bin/
+mv lat_int32 /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_int32/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_half'
+mv l1_write_policy /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_write_policy/../../../bin/
+mv config_udp /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_udp/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_lat'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/tma/tma_tensor'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_udp'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_int32'
+mv shared_lat /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_lat/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_banks'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_write_policy'
+mv config_sfu /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_sfu/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_lat'
+mv lat_float /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_float/../../../bin/
+mv tensor_bw_half /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/tensor_bw_half/../../../bin/
+mv system_config /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/system_config/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_sfu'
+mv l2_access_grain /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_access_grain/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/system_config'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_float'
+mv l1_bw_64v /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_64v/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/tensor_bw_half'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_access_grain'
+mv shd_config /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shd_config/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_64v'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shd_config'
+mv l2_bw_128 /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_128/../../../bin/
+mv shared_bw_64 /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bw_64/../../../bin/
+mv lat_half /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_half/../../../bin/
+mv list_devices /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/list_devices/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_bw_128'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_half'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/shd/shared_bw_64'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/list_devices'
+mv MaxFlops_float /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_float/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/MaxFlops_float'
+mv l1_mshr /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_mshr/../../../bin/
+mv l2_copy_engine /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_copy_engine/../../../bin/
+mv lat_double /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_double/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_mshr'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l2_cache/l2_copy_engine'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/lat_double'
+mv l1_associativity /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_associativity/../../../bin/
+mv atomic_add_bw_profile /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_profile/../../../bin/
+mv atomic_add_bw_conflict /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_conflict/../../../bin/
+mv l1_shared_bw /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_shared_bw/../../../bin/
+mv l1_bw_32f_unroll /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f_unroll/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_associativity'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_conflict'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_profile'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_shared_bw'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f_unroll'
+mv core_config /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/core_config/../../../bin/
+mv config_fpu /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_fpu/../../../bin/
+mv mem_bw /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_bw/../../../bin/
+mv config_int /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_int/../../../bin/
+mv sfu_lat_fsqrt /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/sfu_lat_fsqrt/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/core_config'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/mem/mem_bw'
+mv l1_bw_128 /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_128/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_fpu'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/config_int'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/core/sfu_lat_fsqrt'
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_128'
+mv atomic_add_bw_diverge /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_diverge/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/atomics/Atomic_add_bw_diverge'
+mv l1_bw_32f_unroll_large /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f_unroll_large/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/l1_cache/l1_bw_32f_unroll_large'
+mv deviceQuery /home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/deviceQuery/../../../bin/
+make[1]: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark/ubench/system/deviceQuery'
+make: Leaving directory '/home/strix28/tools/accel-sim-framework/util/tuner/gpu-app-collection-partial/src/cuda/GPU_Microbenchmark'
+running system_config
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+Device Name = NVIDIA GeForce RTX 4070 Laptop GPU
+GPU Max Clock rate = 2 MHz 
+SM Count = 36
+CUDA version number = 8.9
+
+//Accel_Sim config: 
+-gpgpu_compute_capability_major 8
+-gpgpu_compute_capability_minor 9
+-gpgpu_n_clusters 36
+-gpgpu_n_cores_per_cluster 1
+-gpgpu_clock_domains 1605:1605:1605:0.004
+/////////////////////////////////
+running core_config
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+CUDA version number = 8.9
+
+//Accel_Sim config: 
+-gpgpu_ptx_force_max_capability 89
+-gpgpu_shader_registers 65536
+-gpgpu_registers_per_block 65536
+-gpgpu_occupancy_sm_number 89
+-gpgpu_coalesce_arch 89
+-gpgpu_pipeline_widths 4,4,4,4,4,4,4,4,4,4,8,4,4
+-gpgpu_sub_core_model 1
+-gpgpu_enable_specialized_operand_collector 0
+-gpgpu_operand_collector_num_units_gen 8
+-gpgpu_operand_collector_num_in_ports_gen 8
+-gpgpu_operand_collector_num_out_ports_gen 8
+-gpgpu_num_sched_per_core 4
+-gpgpu_max_insn_issue_per_warp 1
+-gpgpu_dual_issue_diff_exec_units 1
+-gpgpu_inst_fetch_throughput 4
+-gpgpu_shader_core_pipeline 1536:32
+-gpgpu_shader_cta 32
+/////////////////////////////////
+running config_dpu
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+DPU FLOP per SM = 3.671862 (flop/clk/SM)
+Total Clk number = 9138261 
+double-precision DPU latency = 54.013611 (clk)
+Total Clk number = 884959 
+
+//Accel_Sim config: 
+-gpgpu_num_dp_units 4
+-ptx_opcode_latency_dp 54,54,54,54,330
+-ptx_opcode_initiation_dp 64,64,64,64,130
+-trace_opcode_latency_initiation_dp 54,64
+/////////////////////////////////
+running config_fpu
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+FLOP per SM = 126.347778 (flop/clk/SM)
+Total Clk number = 66393 
+float-precision FPU latency = 4.054504 (clk)
+Total Clk number = 66429 
+
+//Accel_Sim config: 
+-gpgpu_num_sp_units 4
+-ptx_opcode_latency_fp 4,4,4,4,39
+-ptx_opcode_initiation_fp 2,2,2,2,4
+-trace_opcode_latency_initiation_sp 4,2
+/////////////////////////////////
+running config_int
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+int32 FLOP per SM = 126.932800 (flop/clk/SM)
+Total Clk number = 66087 
+int32 latency = 4.100586 (clk)
+Total Clk number = 16796 
+
+//Accel_Sim config: 
+-gpgpu_num_int_units 4
+-ptx_opcode_latency_int 4,4,4,4,21
+-ptx_opcode_initiation_int 2,2,2,2,2
+-trace_opcode_latency_initiation_int 4,2
+/////////////////////////////////
+running config_sfu
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+SFU fast sqrt bw = 15.9686(flops/clk/SM) 
+Total Clk number = 262659
+SFU fast sqrt latency = 23.0632(clk) 
+Total Clk number = 94467
+
+//Accel_Sim config: 
+-gpgpu_num_sfu_units 4
+-ptx_opcode_latency_sfu 23
+-ptx_opcode_initiation_sfu 8
+-trace_opcode_latency_initiation_sfu 23,8
+/////////////////////////////////
+running config_tensor
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+wmma PTX issue bandwidth = 1.99884(thread/clk/SM) 
+hmma SASS issue bandwidth = 3.99767(thread/clk/SM)
+FMA tensor bandwidth = 255.851(FMA/clk/SM)
+Total Clk number = 1049186
+wmma latency = 64.0637(clk)
+hmma latency = 32.0319(clk)
+Total Clk number = 262405
+
+//Accel_Sim config: 
+-gpgpu_tensor_core_avail 1
+-gpgpu_num_tensor_core_units 4
+-ptx_opcode_latency_tesnor 64
+-ptx_opcode_initiation_tensor 64
+-trace_opcode_latency_initiation_tensor 32,32
+-specialized_unit_3 1,4,32,4,4,TENSOR
+-trace_opcode_latency_initiation_spec_op_3 32,32
+/////////////////////////////////
+running config_udp
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+-specialized_unit_4 1,4,4,4,4,UDP
+-trace_opcode_latency_initiation_spec_op_4 4,1
+/////////////////////////////////
+running regfile_bw
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+wmma PTX issue bandwidth = 1.46588(thread/clk/SM) 
+hmma SASS issue bandwidth = 2.93176(thread/clk/SM)
+FMA tensor bandwidth = 187.633(FMA/clk/SM)
+Total Clk number = 1430643
+
+regfile_bw = 1024 (byte/SM)
+
+//Accel_Sim config: 
+-gpgpu_num_reg_banks 8
+-gpgpu_reg_file_port_throughput 2
+/////////////////////////////////
+running l1_config
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+
+//Accel_Sim config: 
+-gpgpu_adaptive_cache_config 1
+-gpgpu_shmem_option 0,8,16,32,64,100
+-gpgpu_unified_l1d_size 128
+-gpgpu_l1_banks 4
+-gpgpu_cache:dl1 S:4:128:64,L:T:m:L:L,A:384:48,16:0,32
+-gpgpu_gmem_skip_L1D 0
+-gpgpu_l1_cache_write_ratio 25
+/////////////////////////////////
+running l1_lat with args: --blocks 1
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+L1 Latency  =      34.0044 cycles
+Total Clk number = 1114256 
+
+//Accel_Sim config: 
+-gpgpu_l1_latency 34
+/////////////////////////////////
+running l2_config
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+run_all.sh: line 63:  2090 Floating point exception(core dumped) ./l2_config
+/////////////////////////////////
+running l2_copy_engine
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+L2 Latency no-warmp up =     277.3883 cycles 
+Total Clk number = 9089461 
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+L2 Hit Latency =     276.7438 cycles 
+Total Clk number = 9068342 
+Is memcpy cached in L2? Yes, error=0.5
+
+//Accel_Sim config: 
+-gpgpu_perf_sim_memcpy 1
+/////////////////////////////////
+running l2_lat
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+L2 Hit Latency =     277.2825 cycles 
+Total Clk number = 9085994 
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+L1 Latency  =      52.0706 cycles
+Total Clk number = 1706251 
+
+//Accel_Sim config: 
+-gpgpu_l2_rop_latency 224
+/////////////////////////////////
+running mem_config
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+Global memory size = 8 GB
+Memory Clock rate = 8 Mhz
+Memory Bus Width = 128 bit
+Memory type = GDDR6
+Memory channels = 0
+
+//Accel_Sim config: 
+-gpgpu_n_mem 0
+-gpgpu_n_mem_per_ctrlr 1
+-gpgpu_dram_buswidth 2
+-gpgpu_dram_burst_length 16
+-dram_data_command_freq_ratio 4
+-dram_dual_bus_interface 0
+-gpgpu_dram_timing_opt nbk=16:CCD=4:RRD=1:RCD=1:RAS=1:RP=1:RC=1:CL=1:WL=1:CDLR=1:WR=1:nbkgrp=4:CCDL=1:RTPL=1
+/////////////////////////////////
+running mem_lat
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+Mem latency =     599.9622 cycles 
+Total Clk number = 4914890 
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+L2 Hit Latency =     307.7411 cycles 
+Total Clk number = 10084059 
+
+//Accel_Sim config: 
+-dram_latency 292
+/////////////////////////////////
+running shd_config
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+Shared memory per multiprocessor = 102400 bytes
+Shared memory per block = 49152 bytes
+
+//Accel_Sim config: 
+-gpgpu_shmem_size 102400
+-gpgpu_shmem_sizeDefault 102400
+-gpgpu_shmem_per_block 49152
+/////////////////////////////////
+running shared_lat with args: --blocks 1
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 1
+TOTAL_THREADS: 1024
+FBP_COUNT: 0
+L2_BANKS: 0
+Shared Memory Latency  = 30.032715 cycles
+Total Clk number = 61507 
+
+//Accel_Sim config: 
+-gpgpu_smem_latency 30
+/////////////////////////////////
+running kernel_lat
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+DEBUG GR: Failed to open /dev/nvidiactl (errno=2)
+SM_NUMBER: 36
+WARP_SIZE: 32
+MAX_THREADS_PER_SM: 1536
+MAX_SHARED_MEM_SIZE: 102400
+MAX_WARPS_PER_SM: 48
+MAX_REG_PER_SM: 65536
+MAX_THREAD_BLOCK_SIZE: 1024
+MAX_SHARED_MEM_SIZE_PER_BLOCK: 49152
+MAX_REG_PER_BLOCK: 65536
+L1_SIZE: 49152
+L2_SIZE: 33554432
+MEM_SIZE: 8585216000
+MEM_CLK_FREQUENCY: 8
+MEM_BITWIDTH: 128
+CLK_FREQUENCY: 1605
+THREADS_PER_BLOCK: 1024
+BLOCKS_PER_SM: 1
+THREADS_PER_SM: 1024
+BLOCKS_NUM: 36
+TOTAL_THREADS: 36864
+FBP_COUNT: 0
+L2_BANKS: 0
+Kernel Launch Latency = 5000 cycles
+The reported latency above can be slightly higher than real. For accurate evaultion using nvprof event, exmaple: make events ./kernel_lat
+
+//Accel_Sim config: 
+-gpgpu_kernel_launch_latency  5000
+/////////////////////////////////

@@ -1,0 +1,3 @@
+bench,kernel,sim_cycles,hw_cycles,error_pct
+mem_lat,"mem_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *, unsigned int)",10554099,13665129.0,-22.8
+mem_lat,"l2_hit_lat(unsigned int *, unsigned int *, unsigned long *, unsigned long *)",8727040,9139188.0,-4.5

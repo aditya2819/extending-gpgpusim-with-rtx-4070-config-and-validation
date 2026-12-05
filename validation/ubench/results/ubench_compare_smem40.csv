@@ -1,0 +1,2 @@
+bench,kernel,sim_cycles,hw_cycles,error_pct
+shared_lat,"shared_lat(unsigned int *, unsigned int *, unsigned long *, unsigned int)",219547,269980.0,-18.7
