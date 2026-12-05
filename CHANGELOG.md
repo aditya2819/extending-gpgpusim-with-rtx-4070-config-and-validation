@@ -9,6 +9,43 @@ All errors compare simulated cycles against Nsight Compute hardware cycles for t
 - **r:** the Pearson correlation of per-kernel cycles.
 
 Only v1.0 and v1.4 commit a full set of simulator logs and results (`validation/results`). The numbers for v1.1–v1.3 are recorded in this file.
+## v1.3: Spin-wait loops in split-K GEMMs, L1 livelock fix
+
+**Problem.** After v1.2 almost all of the remaining error was in narrow-tile cuBLAS SGEMMs: ACT `sgemm_128x32_tn` +990% and `128x64_tn` +420%, TD-MPC `128x64_tn` +597%.
+
+These are split-K GEMMs: the K dimension is split across thread blocks, and one group of blocks spins on a global-memory semaphore until the others have written their partial sums.
+- Traces are recorded with NVBit, which slows the GPU about 1000×, so every wait runs for hundreds of thousands of iterations and all of them are written to the trace.
+- The simulator replays each iteration as a load to the same L2 line. That saturates one L2 bank and makes these kernels 4–10× too slow.
+
+**Fix 1: spin-loop handling.**
+- [validation/spinlock/detect.sh](validation/spinlock/detect.sh) runs Accel-Sim's NVBit spinlock tool in two passes over the first inference step, restricted to GEMM kernels. For ACT that is launches 0–340, about 75 min. The tool reports the instructions that repeat with identical results, which are the poll loops.
+- [merge.py](validation/spinlock/merge.py) unites the per-model lists into [spinlock_instructions.txt](validation/spinlock/spinlock_instructions.txt).
+- [trace_model.sh](validation/trace_model.sh) copies that list into each trace folder and traces with `SPINLOCK_HANDLING_MODE=1 SPINLOCK_ITER_TO_KEEP=1`, so one iteration of each wait is kept. `SPIN=0` turns this off.
+- The tracer segfaulted on any kernel missing from the spin list because it dereferenced an empty map entry. This is fixed in [patches/accel-sim-tracer-and-ada.patch](patches/accel-sim-tracer-and-ada.patch).
+
+| Kernel | Spin instructions |
+|---|---|
+| `ampere_sgemm_128x32_tn` | 498–500 |
+| `ampere_sgemm_128x64_tn` | 1016–1018 |
+| `ampere_sgemm_64x32_sliced1x4_tn` | 694–696 |
+
+**Fix 2: L1 replacement livelock.** With the spin loops removed, ACT deadlocked in kernel 9, the attention output projection (`sgemm_128x32_tn`). One SM stopped issuing for good. This is also why v1.0–v1.2 had the deadlock watchdog turned off.
+- The L1 is write-through (`L:T` in `-gpgpu_cache:dl1`), but GPGPU-Sim still marks lines written by stores as MODIFIED, and nothing ever cleans them.
+- The replacement logic evicts a modified line only once at least `-gpgpu_l1_cache_write_ratio` % of the whole L1 is dirty. The value was 25, inherited from the 3070 config.
+- When one set of the 4-way L1 filled with such lines while the cache as a whole stayed below 25% dirty, every miss to that set got `RESERVATION_FAIL`. The L1 latency queue stayed full, the memory stage reported a bank conflict every cycle, and the SM deadlocked.
+- `-gpgpu_l1_cache_write_ratio 0` lets any line that is not reserved be evicted. A write-through L1 never holds dirty data, so nothing is lost.
+- The deadlock watchdog is back on (`-gpgpu_deadlock_detect 1`). The microbenchmarks are unchanged by this fix.
+
+**Result.** All three models now run to completion at both clock settings with the watchdog on. ACT's 1605 MHz run no longer needs to be split and merged. Per-kernel SGEMM errors went from 4–10× down to −8% … +27%.
+
+| Model | Total error | MAPE | r |
+|---|---|---|---|
+| ACT | +494% → **+7.8%** | 287% → **10.2%** | 0.851 → **0.995** |
+| TD-MPC | +323% → **+6.7%** | 91% → **7.4%** | 0.977 → **0.991** |
+| SmolVLA | +16.1% → +20.9% | 17.7% → 19.2% | 0.818 → 0.764 |
+
+SmolVLA got slightly worse. Its main error source, a bf16 split-K GEMM, was not in ACT's spin list yet (fixed in v1.4).
+
 ## v1.2: Microbenchmark calibration
 
 **Problem.** Pipeline, cache and DRAM latencies, the L2 organisation and the ALU latencies were all copied from the RTX 3070 (Ampere) config and never checked against Ada.

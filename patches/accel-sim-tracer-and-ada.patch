@@ -25,7 +25,7 @@ index 4b070ed..fb1f66b 100644
    else if (kernel_trace_info->binary_verion == VOLTA_BINART_VERSION)
      OpcodeMap = &Volta_OpcodeMap;
 diff --git a/util/tracer_nvbit/tracer_tool/tracer_tool.cu b/util/tracer_nvbit/tracer_tool/tracer_tool.cu
-index 5db9ff7..e6b658f 100644
+index 5db9ff7..7e1bdbb 100644
 --- a/util/tracer_nvbit/tracer_tool/tracer_tool.cu
 +++ b/util/tracer_nvbit/tracer_tool/tracer_tool.cu
 @@ -91,6 +91,8 @@ bool skip_tma_mem = false;
@@ -78,3 +78,18 @@ index 5db9ff7..e6b658f 100644
        active_region = false;
      }
    } break;
+@@ -1268,8 +1284,13 @@ void *recv_thread_fun(void *args) {
+             // This warp is not in the warp_counter_map, so we create a counter
+             // for this warp using the spinlock instruction indices for the
+             // current kernel
++            // Kernels without detected spin loops are not in the map: use an
++            // empty list (operator[] would insert and dereference a nullptr)
++            static std::vector<uint32_t> no_spin_indices;
++            auto it = spinlock_instr_map.find(ctx_current_kernel_name[ctx]);
+             std::vector<uint32_t> &indices =
+-                *(spinlock_instr_map[ctx_current_kernel_name[ctx]]);
++                (it != spinlock_instr_map.end() && it->second) ? *it->second
++                                                               : no_spin_indices;
+             warp_counter_map[warp_key] = create_counter(indices);
+             if (spinlock_handling_mode == SPINLOCK_MODE_MARK_REGION) {
+               warp_replay_map[warp_key] = {false, false, 0};

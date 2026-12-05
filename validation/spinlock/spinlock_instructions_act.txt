@@ -1,0 +1,8 @@
+0, _Z23implicit_convolve_sgemmIffiLi128ELi5ELi5ELi3ELi3ELi3ELi1ELb0ELb0ELb1EEviiiPKT_iPT0_S2_18kernel_conv_paramsyT1_ffiPKS3_S8_bbii: 
+1, _Z26precomputed_convolve_sgemmIfiLi1024ELi5ELi5ELi4ELi3ELi3ELi1ELb0EEviiiPKT_iPS0_S2_18kernel_conv_paramsyT0_ffibbS2_S2_Pi: 
+2, ampere_sgemm_128x128_nn: 
+3, ampere_sgemm_128x128_tn: 
+4, ampere_sgemm_128x32_tn: 498 499 500 
+5, ampere_sgemm_128x64_tn: 1016 1017 1018 
+6, ampere_sgemm_32x32_sliced1x4_tn: 
+7, ampere_sgemm_64x32_sliced1x4_tn: 694 695 696 

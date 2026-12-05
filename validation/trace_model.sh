@@ -18,6 +18,13 @@ export TRACES_FOLDER=$OUT
 export ACTIVE_FROM_START=0          # trace only inside cudaProfilerStart/Stop
 export NVBIT_INSTRUMENTATION_ENABLED=1
 export TOOL_VERBOSE=0
+# Spin-wait loops (split-K SGEMM semaphores, found by spinlock/detect.sh): keep 1 iteration per wait
+# instead of the hundreds of thousands NVBit's slowdown produces. SPIN=0 disables it.
+if [ "${SPIN:-1}" = 1 ]; then
+  mkdir -p "$OUT/spinlock_detection"
+  cp "$HERE/spinlock/spinlock_instructions.txt" "$OUT/spinlock_detection/"
+  export SPINLOCK_HANDLING_MODE=1 SPINLOCK_ITER_TO_KEEP=1
+fi
 start=$(date +%s)
 python "$HERE/workload.py" --model "$MODEL" "$@" 2>&1 | grep -vE "^\s*$|Warning|warn\(" | grep -E "marked step|rror|Traceback|Exception" || true
 echo "[$MODEL] tracing took $(( $(date +%s) - start )) s"

@@ -8,7 +8,7 @@
 #
 # Everything about the simulated GPU lives in the config folder
 #   configs/SM89_RTX4070_Laptop/
-#     gpgpusim.config         GPU model (+ AccelWattch power on, deadlock watchdog off)
+#     gpgpusim.config         GPU model (+ AccelWattch power on, deadlock watchdog on)
 #     config_ada_islip.icnt   interconnect
 #     trace.config            Accel-Sim trace-mode latencies / units
 #     accelwattch_sass_sim.xml power model (Volta-calibrated, see gpgpusim.config)
